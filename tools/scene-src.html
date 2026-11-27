@@ -1,0 +1,2444 @@
+﻿<!DOCTYPE html>
+<!-- 场景源文件：由 patch-scene.ps1 从原型派生，可手工微调 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>喵来了饭 · 原型</title>
+<style>
+:root{
+  --cream:#FBF4E6; --card:#FFFCF2; --ink:#5A4638; --ink-2:#8C7A63;
+  --sage:#8FB7A4; --sage-d:#6E9A85; --wood:#B98A5E; --pink:#E3A9A0;
+  --line:#D9C3A0; --line-2:#E7D8BE;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:radial-gradient(circle at 50% 10%,#F0E4CE,#DCCBAE 75%);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+}
+.phone{
+  position:relative;width:390px;height:800px;border-radius:44px;overflow:hidden;
+  background:var(--cream);transform-origin:center center;
+  box-shadow:0 40px 80px -24px rgba(80,55,25,.5),0 0 0 10px #2A231D,0 0 0 12px #4A3F34;
+}
+.grain{
+  position:absolute;inset:0;pointer-events:none;z-index:60;opacity:.16;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- 屏幕 ---------- */
+.screen{
+  position:absolute;inset:0;background:var(--cream);
+  opacity:0;visibility:hidden;transition:opacity .22s ease;
+  display:flex;flex-direction:column;
+}
+.screen.active{opacity:1;visibility:visible}
+
+/* ---------- 厨房 ---------- */
+.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.khead{
+  position:absolute;top:0;left:0;right:0;padding:20px 22px 0;
+  display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;
+}
+h1{
+  font-family:"Songti SC","STSong","Noto Serif SC",serif;
+  font-size:26px;letter-spacing:7px;color:#4A3A2E;font-weight:600;
+  text-shadow:0 1px 0 rgba(255,255,255,.6);
+}
+.sub{margin-top:4px;font-size:10px;letter-spacing:3px;color:#8C7A63;pointer-events:auto;cursor:pointer;border-bottom:1px dashed transparent;display:inline-block}
+.sub:hover{border-bottom-color:#C9B99A}
+.sub-edit{
+  margin-top:4px;width:170px;font-family:inherit;font-size:11px;letter-spacing:2px;
+  color:#5A4638;background:#FFFCF2;border:1.5px solid var(--sage-d);border-radius:8px;
+  padding:3px 7px;outline:none;
+}
+.avatar{
+  width:34px;height:34px;border-radius:50%;background:#FBF4E6;border:2px solid var(--line);
+  display:grid;place-items:center;font-size:12px;color:#8C7A63;pointer-events:auto;cursor:pointer;
+}
+.hot{position:absolute;background:transparent;border:0;cursor:pointer;border-radius:16px}
+.hot::after{content:"";position:absolute;inset:-2px;border-radius:18px;animation:pulse 2.8s infinite}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(217,152,143,.42)}
+  70%{box-shadow:0 0 0 12px rgba(217,152,143,0)}
+  100%{box-shadow:0 0 0 0 rgba(217,152,143,0)}
+}
+.hot:hover::after{background:rgba(217,152,143,.08)}
+.tag{
+  position:absolute;transform:translateX(-50%);
+  background:#FFFCF2;border:1.5px solid var(--line);color:#7A6650;
+  font-size:10.5px;padding:3px 10px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 3px 8px rgba(120,90,50,.12);pointer-events:none;letter-spacing:.5px;
+}
+
+/* ---------- 通用页 ---------- */
+.page{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--cream);padding-bottom:62px}
+.bar{
+  flex:none;display:flex;align-items:center;gap:12px;
+  padding:26px 20px 12px;
+}
+.back{
+  width:34px;height:34px;flex:none;border-radius:50%;border:1.5px solid var(--line);
+  background:var(--card);color:var(--ink);font-size:15px;cursor:pointer;display:grid;place-items:center;
+}
+.bar h2{
+  font-family:"Songti SC","STSong",serif;font-size:21px;letter-spacing:2px;font-weight:600;color:#4A3A2E;
+}
+.bar p{font-size:10.5px;color:var(--ink-2);margin-top:2px;letter-spacing:1px}
+.count{
+  margin-left:auto;font-size:11.5px;color:#A08A6C;background:#F5EBD9;
+  border:1.5px solid var(--line-2);border-radius:999px;padding:3px 11px;
+}
+.scroll{flex:1;overflow-y:auto;padding:4px 20px 28px}
+.scroll::-webkit-scrollbar{width:0}
+
+/* ---------- 冰箱 ---------- */
+.scan{
+  width:100%;display:flex;align-items:center;gap:12px;text-align:left;
+  background:#F3EFE2;border:1.5px dashed #C9B99A;border-radius:18px;
+  padding:14px 16px;cursor:pointer;font-family:inherit;color:var(--ink);margin-bottom:10px;
+}
+.scan-ico{font-size:20px}
+.scan b{display:block;font-size:13.5px;font-weight:600}
+.scan em{display:block;font-size:11px;color:var(--ink-2);font-style:normal;margin-top:2px}
+.add{
+  width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+  padding:11px;font-size:12.5px;color:#7A6650;cursor:pointer;font-family:inherit;letter-spacing:1px;
+  margin-bottom:18px;
+}
+.cat{
+  display:flex;align-items:center;gap:8px;
+  font-family:"Songti SC","STSong",serif;font-size:13px;color:var(--wood);
+  letter-spacing:2px;margin:14px 0 6px;
+}
+.cat i{font-style:normal;font-size:10px;color:#B3A38A;letter-spacing:0}
+.cat::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.list{list-style:none}
+.list li{
+  display:flex;align-items:center;gap:11px;padding:11px 2px;
+  border-bottom:1.5px dashed var(--line-2);font-size:13.5px;
+}
+.list .ico{font-size:18px;width:24px;text-align:center}
+.list .nm{flex:1}
+.list .qty{font-size:11.5px;color:var(--ink-2)}
+.low{
+  font-size:10px;color:#B0745C;background:#F8E6DD;border:1px solid #EBCDBF;
+  padding:2px 8px;border-radius:999px;
+}
+
+/* ---------- 灶台 ---------- */
+.order{
+  background:linear-gradient(135deg,#FDF3E2,#F7E8D2);
+  border:1.5px solid var(--line);border-radius:18px;padding:13px 15px;margin-bottom:14px;
+}
+.order .who{font-size:11px;color:#A08A6C;letter-spacing:1px;display:flex;align-items:center;gap:6px}
+.order .who::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pink)}
+.order b{display:block;font-size:16px;margin:5px 0 9px;font-family:"Songti SC","STSong",serif;letter-spacing:1px}
+.order .acts{display:flex;gap:8px}
+.order .acts button{
+  flex:1;border-radius:11px;padding:8px;font-size:12px;cursor:pointer;font-family:inherit;
+  border:1.5px solid var(--line);background:#FFFCF2;color:#7A6650;letter-spacing:1px;
+}
+.order .acts .pri{background:var(--sage);border-color:var(--sage-d);color:#33473D}
+
+.chips{display:flex;gap:8px;margin-bottom:14px}
+.chip{
+  border:1.5px solid var(--line);background:var(--card);color:#8C7A63;
+  border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:inherit;
+}
+.chip.on{background:var(--sage);border-color:var(--sage-d);color:#33473D}
+
+.dish{
+  display:flex;align-items:center;gap:12px;background:var(--card);
+  border:1.5px solid var(--line);border-radius:18px;padding:11px 13px;margin-bottom:10px;
+}
+.dish.miss{background:#FBF6EA;border-style:dashed}
+.thumb{
+  width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center;
+  font-size:24px;background:#F3E7D2;border:1.5px solid var(--line-2);
+}
+.dish.ready .thumb{background:#E4EFE6;border-color:#C7DCCC}
+.dish.miss .thumb{background:#F2ECE0;border-color:#E2D6C2;filter:grayscale(.35)}
+.info{flex:1;min-width:0}
+.info b{display:block;font-size:14.5px;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info em{display:block;font-style:normal;font-size:11px;color:#A08F76;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{
+  display:inline-block;font-size:10px;padding:2px 8px;border-radius:999px;margin-top:5px;
+  background:#E1EEE5;color:#4E7A62;border:1px solid #C2DBCB;
+}
+.badge.miss{background:#F8E6DD;color:#B0745C;border-color:#EBCDBF}
+.cook{
+  flex:none;border:1.5px solid var(--sage-d);background:var(--sage);color:#33473D;
+  border-radius:12px;padding:8px 13px;font-size:12px;cursor:pointer;font-family:inherit;letter-spacing:1px;
+}
+.cook:disabled{
+  background:#F2EBDC;border-color:var(--line-2);color:#B3A38A;cursor:default;
+}
+
+/* ---------- 菜单分类栏 ---------- */
+.menu-body{flex:1;display:flex;min-height:0}
+.rail{
+  width:84px;flex:none;overflow-y:auto;padding:6px 0 20px;
+  border-right:1.5px dashed var(--line-2);
+}
+.rail::-webkit-scrollbar{width:0}
+.rail button{
+  width:100%;text-align:left;border:0;background:none;cursor:pointer;font-family:inherit;
+  padding:11px 10px 11px 14px;font-size:12.5px;color:#8C7A63;position:relative;
+  display:flex;align-items:baseline;gap:4px;
+}
+.rail button .n{font-size:9.5px;color:#BCAA8F}
+.rail button.on{color:#33473D;font-weight:600;background:#F3EEE0}
+.rail button.on::before{
+  content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:3px;height:18px;border-radius:0 3px 3px 0;background:var(--sage-d);
+}
+.rail button.add{color:#A08A6C}
+.rail input{
+  width:calc(100% - 14px);margin:2px 7px;border:1.5px solid var(--sage-d);border-radius:9px;
+  background:#FFFCF2;padding:6px 7px;font-family:inherit;font-size:12px;color:var(--ink);outline:none;
+}
+.menu-body .scroll{flex:1;padding-left:14px}
+.empty{font-size:12px;color:#B3A38A;text-align:center;padding:40px 0;letter-spacing:1px}
+.menu-body .scroll{padding-bottom:86px}
+#s-memory .scroll{padding-bottom:86px}
+body.friend #railAdd{display:none}
+.adddish{
+  position:absolute;right:18px;bottom:80px;width:46px;height:46px;border-radius:50%;
+  border:1.5px solid var(--sage-d);background:var(--sage);color:#33473D;
+  font-size:22px;line-height:1;cursor:pointer;z-index:8;
+  box-shadow:0 8px 18px rgba(110,154,133,.4);
+}
+.emoji-row{display:flex;gap:6px;margin:10px 0 0}
+.emoji-row button{
+  width:34px;height:34px;padding:0;border-radius:10px;border:1.5px solid var(--line);
+  background:#FFFCF2;font-size:17px;cursor:pointer;
+}
+.emoji-row button.on{border-color:var(--sage-d);background:#E9F1E9}
+
+/* ---------- 打卡 ---------- */
+.cook-photo{
+  height:100px;margin:10px 0 12px;border:1.5px dashed #C9B99A;border-radius:14px;
+  background:#F3EFE2;display:grid;place-items:center;color:#A08A6C;font-size:12px;
+  letter-spacing:1px;cursor:pointer;
+}
+.cook-note{
+  width:100%;border:1.5px solid var(--line);border-radius:12px;background:#FFFCF2;
+  padding:10px 12px;font-family:inherit;font-size:13px;color:var(--ink);outline:none;
+}
+.cook-note::placeholder{color:#B3A38A}
+.seg{display:flex;gap:8px;margin:12px 0}
+.seg button{
+  flex:1;padding:8px;border-radius:11px;border:1.5px solid var(--line);background:#FFFCF2;
+  color:#8C7A63;font-family:inherit;font-size:12px;cursor:pointer;letter-spacing:1px;
+}
+.seg button.on{background:var(--sage);border-color:var(--sage-d);color:#33473D}
+.cook-done{
+  width:100%;margin-top:2px;padding:12px;border-radius:14px;border:1.5px solid var(--sage-d);
+  background:var(--sage);color:#33473D;font-family:inherit;font-size:14px;
+  letter-spacing:2px;cursor:pointer;
+}
+.toast{
+  position:absolute;left:50%;bottom:80px;transform:translate(-50%,10px);
+  background:rgba(74,58,46,.92);color:#FBF4E6;font-size:12px;padding:8px 16px;
+  border-radius:999px;opacity:0;pointer-events:none;white-space:nowrap;z-index:55;
+  transition:opacity .25s,transform .25s;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 身份 / 朋友视角 ---------- */
+.friend-only{display:none}
+body.friend p.friend-only{display:block}
+body.friend span.friend-only{display:inline}
+body.friend .owner-only{display:none!important}
+body.friend #tabMemory{display:none}
+body.friend #hotFrame{display:none}
+body.friend .dish .cook{display:none}
+body.friend .dish .orderbtn{display:block}
+.orderbtn{display:none;background:var(--pink);border-color:#C98A80;color:#5A3A34}
+#ordersFriend{display:none}
+body.friend #ordersFriend{display:block}
+body.friend #ordersOwner{display:none}
+.fnote{font-size:11.5px;color:#A08A6C;line-height:1.7;margin-bottom:10px}
+.role{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.role button{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;
+  background:#FFFCF2;font-family:inherit;font-size:13px;color:var(--ink);cursor:pointer;
+}
+.role button span{font-size:11px;color:#A08A6C}
+.role button.on{border-color:var(--sage-d);background:#E9F1E9}
+.role button.on::after{content:"✓";color:#4E7A62;font-size:14px}
+
+/* ---------- 邀请码 ---------- */
+.code{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  background:#F3EFE2;border:1.5px dashed #C9B99A;border-radius:12px;
+  padding:9px 12px;margin-bottom:8px;font-size:11.5px;color:#8C7A63;
+}
+.code b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.5px;color:#5A4638;font-size:12.5px}
+.code button{border:0;background:none;color:#6E9A85;font-size:11.5px;cursor:pointer;font-family:inherit}
+.joinrow{display:flex;gap:8px;margin-top:10px}
+.joinrow input{
+  flex:1;min-width:0;border:1.5px solid var(--line);border-radius:12px;background:#FFFCF2;
+  padding:9px 12px;font-family:inherit;font-size:12px;color:var(--ink);outline:none;
+}
+.joinrow button{
+  flex:none;padding:0 16px;border-radius:12px;border:1.5px solid var(--sage-d);
+  background:var(--sage);color:#33473D;font-family:inherit;font-size:12.5px;cursor:pointer;
+}
+
+/* ---------- 菜品详情 ---------- */
+.drow{display:flex;gap:10px;padding:11px 0;border-bottom:1.5px dashed #E6D7BC;font-size:12.5px}
+.drow .k{flex:none;width:38px;color:#A08A6C}
+.drow .v{flex:1;color:#5A4638;line-height:1.6}
+.drow:last-of-type{border-bottom:0}
+.dlink{color:#6E9A85;text-decoration:underline;cursor:pointer;word-break:break-all}
+.dtip{margin-top:10px;font-size:10.5px;color:#B3A38A;line-height:1.6}
+.presets{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}
+.presets::-webkit-scrollbar{height:0}
+.presets button{
+  flex:none;border:1.5px solid var(--line);background:#FFFCF2;color:#8C7A63;
+  border-radius:999px;padding:5px 11px;font-size:11.5px;font-family:inherit;cursor:pointer;
+}
+.presets button:hover{border-color:var(--sage-d);color:#4E7A62}
+
+/* ---------- 底部弹层（回忆/猫 暂用） ---------- */
+.backdrop{position:absolute;inset:0;background:rgba(60,45,30,.25);opacity:0;pointer-events:none;transition:opacity .3s;z-index:47}
+.backdrop.on{opacity:1;pointer-events:auto}
+.sheet{
+  position:absolute;left:0;right:0;bottom:0;z-index:50;background:#FBF3E4;border-top:2px solid #DCC9A8;
+  border-radius:28px 28px 0 0;padding:12px 22px 28px;
+  transform:translateY(106%);transition:transform .34s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 -16px 40px rgba(80,55,25,.18);
+}
+.sheet.open{transform:translateY(0)}
+.grab{width:38px;height:4px;border-radius:2px;background:#E0CFB2;margin:0 auto 14px}
+.sheet h2{font-family:"Songti SC","STSong",serif;font-size:19px;color:#4A3A2E;letter-spacing:2px}
+.sheet .desc{font-size:11.5px;color:#9A8871;margin:3px 0 8px}
+.row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1.5px dashed #E6D7BC;font-size:13.5px}
+.row:last-of-type{border-bottom:0}
+.row .qty{margin-left:auto;font-size:11.5px;color:#A4937A}
+
+.hint{position:absolute;bottom:76px;left:0;right:0;text-align:center;font-size:10.5px;color:#A9967C;letter-spacing:2px;z-index:3}
+
+/* ---------- 底部任务栏 ---------- */
+.tabbar{
+  position:absolute;left:0;right:0;bottom:0;height:62px;z-index:46;
+  display:flex;align-items:stretch;
+  background:rgba(251,244,230,.97);
+  border-top:1.5px solid var(--line-2);
+  box-shadow:0 -10px 26px rgba(120,90,50,.09);
+  padding-bottom:4px;
+}
+.tabbar button{
+  flex:1;position:relative;background:none;border:0;cursor:pointer;font-family:inherit;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  color:#A8967C;font-size:10px;letter-spacing:1.5px;transition:color .2s;
+}
+.tabbar .ti{font-size:19px;line-height:1;filter:grayscale(1) opacity(.55);transition:filter .2s,transform .2s}
+.tabbar button.on{color:#4A3A2E}
+.tabbar button.on .ti{filter:none;transform:translateY(-1px)}
+.tabbar button.on::before{
+  content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:26px;height:3px;border-radius:0 0 3px 3px;background:var(--pink);
+}
+
+/* ---------- 回忆 ---------- */
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:6px}
+.photo{
+  background:#FFFCF2;border:1.5px solid var(--line);border-radius:5px;
+  padding:8px 8px 11px;box-shadow:0 6px 14px rgba(120,90,50,.1);
+}
+.photo:nth-child(odd){transform:rotate(-1.5deg)}
+.photo:nth-child(even){transform:rotate(1.3deg)}
+.photo .pic{
+  height:96px;border-radius:3px;display:grid;place-items:center;
+  font-size:34px;background:#F3E7D2;border:1px solid var(--line-2);
+}
+.photo .cap{font-size:11px;color:#8C7A63;margin-top:8px;text-align:center;line-height:1.5}
+.photo .cap b{display:block;color:#5A4638;font-size:12px;font-weight:600}
+
+/* ---------- 1. 可修改的厨房名 ---------- */
+.sub::after{content:" ✎";font-size:9px;letter-spacing:0;opacity:.6}
+.sub:hover{border-bottom-color:#C9B99A}
+.sub-edit{width:190px;pointer-events:auto}
+body.friend .sub{cursor:default}
+body.friend .sub::after{content:""}
+body.friend .sub:hover{border-bottom-color:transparent}
+
+/* ---------- 2. 邀请码 / 身份 ---------- */
+.whoami{
+  background:#F3EFE2;border:1.5px dashed #C9B99A;border-radius:12px;
+  padding:9px 12px;font-size:11.5px;color:#8C7A63;line-height:1.9;margin-bottom:4px;
+}
+.whoami b{color:#5A4638;font-weight:600}
+.code .cl{flex:1;min-width:0}
+.code .cl b{display:block;font-family:inherit;font-size:11.5px;letter-spacing:0;color:#7A6650}
+.code .cl small{display:block;font-size:10px;color:#A08A6C;margin-top:2px}
+.code .cv{flex:none;font-size:12px}
+.code .acts{display:flex;gap:6px;flex:none}
+.code .acts button{padding:2px 3px}
+.joinrow button{white-space:nowrap}
+.members{display:flex;flex-direction:column;gap:6px}
+.member{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  background:#FFFCF2;border:1.5px solid var(--line-2);border-radius:10px;
+  padding:7px 10px;font-size:12px;color:#5A4638;
+}
+.member em{font-style:normal;font-size:10.5px;color:#A08A6C;white-space:nowrap}
+.reset-demo{
+  width:100%;margin-top:12px;border:0;background:none;color:#B3A38A;
+  font-size:11px;text-decoration:underline;cursor:pointer;font-family:inherit;padding:5px;
+}
+
+/* ---------- 3. 朋友视角限制 ---------- */
+body.friend #railAdd{display:none}
+body.friend #dtCook{display:none}
+#dtOrder{display:none}
+body.friend #dtOrder{display:block}
+body.friend #dtEdit{display:none!important}
+
+/* ---------- 5. 菜品详情页 / 教程链接 ---------- */
+.dish .thumb,.dish .info{cursor:pointer}
+.linkflag{
+  display:inline-block;font-size:10px;color:#4E7A62;background:#E1EEE5;
+  border:1px solid #C2DBCB;border-radius:999px;padding:1px 7px;margin-left:6px;
+  vertical-align:middle;
+}
+.detail-hero{
+  display:flex;align-items:center;gap:14px;margin:6px 0 14px;padding:15px;
+  background:linear-gradient(135deg,#FDF3E2,#F7E8D2);
+  border:1.5px solid var(--line);border-radius:18px;
+}
+.detail-hero .big{
+  width:70px;height:70px;flex:none;border-radius:18px;display:grid;place-items:center;
+  font-size:36px;background:#F3E7D2;border:1.5px solid var(--line-2);
+}
+.dsec{
+  background:var(--card);border:1.5px solid var(--line);border-radius:16px;
+  padding:12px 14px;margin-bottom:12px;
+}
+.dsec h3{
+  font-family:"Songti SC","STSong",serif;font-size:14px;
+  color:var(--wood);letter-spacing:2px;margin-bottom:6px;
+}
+.dsec.tut{border-color:var(--sage-d);background:#F7FBF6}
+#dtLinkBox .dlink{display:block;font-size:13px;margin-top:8px}
+#dtLinkBox .dtip{margin-top:4px}
+#dtEdit{margin-top:10px}
+.detail-acts{display:flex;gap:10px;margin:6px 0 10px}
+.detail-acts .cook{flex:1;text-align:center}
+
+/* ---------- 4. 回忆：加图 / 看大图 ---------- */
+.photo{cursor:pointer;transition:transform .18s}
+.photo:hover{transform:rotate(0deg) translateY(-2px)}
+.photo .pic.has-img{padding:0;overflow:hidden}
+.photo .pic.has-img img{width:100%;height:100%;object-fit:cover;display:block}
+.cook-photo.has-img{padding:0;overflow:hidden;border-style:solid;border-color:var(--sage-d)}
+.cook-photo img{width:100%;height:100%;object-fit:cover;display:block;border-radius:12px}
+.lightbox{
+  position:absolute;inset:0;z-index:58;background:rgba(48,36,26,.72);
+  display:grid;place-items:center;padding:26px;
+}
+.lb-card{
+  position:relative;width:100%;max-width:300px;background:#FBF3E4;
+  border-radius:20px;padding:14px;box-shadow:0 20px 50px rgba(40,28,16,.4);
+}
+.lb-x{
+  position:absolute;right:-8px;top:-10px;width:28px;height:28px;border-radius:50%;
+  border:1.5px solid var(--line);background:#FFFCF2;cursor:pointer;font-size:13px;color:var(--ink);
+}
+.lb-pic{
+  height:270px;border-radius:12px;background:#F3E7D2;
+  display:grid;place-items:center;font-size:64px;overflow:hidden;
+}
+.lb-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.lb-cap{font-size:12px;color:#8C7A63;text-align:center;margin-top:10px;line-height:1.6}
+.lb-del{
+  width:100%;margin-top:10px;border:1.5px solid #EBCDBF;background:#F8E6DD;
+  color:#B0745C;border-radius:11px;padding:8px;font-family:inherit;font-size:11.5px;cursor:pointer;
+}
+
+/* ============================================================
+   画风层：日系治愈手绘线稿
+   细棕描边 / 奶油底 / 薄荷绿·蜜桃粉·木色 / 圆角小卡片 / 圆体字
+   ============================================================ */
+:root{
+  --cream:#FDF7EA; --card:#FFFDF6; --ink:#5B4636; --ink-2:#9A8469;
+  --sage:#A9CFB8; --sage-d:#7FAE94; --wood:#D2A574; --pink:#F3B9AE;
+  --line:#C8A57C; --line-2:#E8D7BC;
+  --stroke:#8A6A4E; --shadow:#EAD7B8;
+}
+body{
+  background:radial-gradient(circle at 50% 8%,#FCF1DC,#E7D3B2 74%);
+  font-family:"Yuanti SC","YouYuan","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+}
+.phone{
+  border-radius:42px;background:var(--cream);
+  box-shadow:0 40px 80px -24px rgba(107,79,52,.42),0 0 0 9px #E6CBA4,0 0 0 12px #8A6A4E;
+}
+.grain{opacity:.1}
+.screen,.page{background:var(--cream)}
+h1,.bar h2,.sheet h2,.cat,.dsec h3,.order b{font-family:inherit}
+
+/* 顶部：图3 那种胶囊条 */
+.khead{padding:15px 14px 0}
+.khead>div{
+  background:var(--card);border:2px solid var(--stroke);border-radius:999px;
+  padding:5px 15px 7px;box-shadow:0 3px 0 var(--shadow);
+}
+h1{font-size:17px;letter-spacing:2px;color:var(--ink);text-shadow:none}
+.sub{font-size:9px;letter-spacing:1.5px;color:var(--ink-2);margin-top:2px}
+.sub-edit{border:2px solid var(--sage-d);border-radius:999px;background:var(--card);font-family:inherit}
+.avatar{
+  width:38px;height:38px;border:2px solid var(--stroke);background:#FBE3DA;
+  color:var(--ink);font-weight:700;font-size:13px;box-shadow:0 3px 0 var(--shadow);
+}
+.tag{
+  background:var(--card);border:2px solid var(--stroke);color:var(--ink);
+  font-size:10px;padding:3px 10px;border-radius:999px;
+  box-shadow:0 2px 0 var(--shadow);letter-spacing:.5px;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(243,185,174,.55)}
+  70%{box-shadow:0 0 0 12px rgba(243,185,174,0)}
+  100%{box-shadow:0 0 0 0 rgba(243,185,174,0)}
+}
+.hot:hover::after{background:rgba(243,185,174,.1)}
+
+/* 所有卡片统一：2px 棕描边 + 奶油底 + 一条小底边 */
+.scan,.add,.order,.dish,.thumb,.chip,.count,.back,.code,.member,.whoami,
+.dsec,.detail-hero,.lb-card,.photo,.cook-photo,.cook-note,.joinrow input,
+.rail input,.presets button,.seg button,.emoji-row button,.order .acts button,
+.cook,.cook-done,.joinrow button,.adddish,.badge,.low,.lb-x,.lb-del,.toast{
+  border:2px solid var(--stroke);
+  box-shadow:0 3px 0 var(--shadow);
+}
+.scan,.code,.whoami,.cook-photo{background:#FBF3E4}
+.cook-photo{border-style:dashed}
+.order,.detail-hero{background:#FFF6E6}
+.dish,.dsec,.member,.chip,.add,.back,.count,.order .acts button,.seg button,
+.presets button,.emoji-row button,.cook-note,.joinrow input,.rail input,.lb-x{background:var(--card)}
+.thumb,.photo .pic,.detail-hero .big,.lb-pic,.cook-photo{background:#F7EAD0}
+.dish.ready .thumb{background:#E3F1E6;border-color:#9FC5AE}
+.dish.miss .thumb{background:#F2EAE0;border-color:#D8C4A8}
+.photo{background:var(--card);border-radius:8px}
+.badge{background:#DFEEE2;color:#4E7A62;border-color:#8FB79B}
+.badge.miss{background:#FBE7DF;color:#B0745C;border-color:#E4B4A5}
+.low{background:#FBE7DF;color:#B0745C;border-color:#E4B4A5}
+.linkflag{background:#DFEEE2;border:1.5px solid #8FB79B;color:#4E7A62}
+.dsec.tut{background:#F1F8F0}
+.detail-hero .big{border-radius:14px}
+
+/* 主按钮：薄荷绿 / 蜜桃粉 */
+.cook,.cook-done,.joinrow button,.order .acts .pri,.chip.on,.seg button.on,
+.emoji-row button.on{background:var(--sage);color:#3E5B4A}
+.cook:disabled{background:#F0E5D2;border-color:#C8A57C;color:#B3A38A;box-shadow:none}
+.adddish{background:var(--pink);color:#5B4636;font-weight:700}
+.orderbtn{background:var(--pink);color:#5B4636}
+.presets button:hover{border-color:var(--stroke);color:var(--ink)}
+
+/* 标题 / 分类栏 */
+.bar{padding:24px 18px 12px}
+.bar h2{font-size:20px;color:var(--ink);letter-spacing:1px}
+.bar p,.count,.list .qty,.empty,.fnote{color:var(--ink-2)}
+.cat{color:#B07F52;letter-spacing:2px}
+.cat::after{background:var(--line-2)}
+.rail{border-right:2px dashed var(--line)}
+.rail button.on{background:#FBE3DA;color:var(--ink);border-radius:0 14px 14px 0}
+.rail button.on::before{background:#D99084}
+.rail button{white-space:nowrap;font-size:11.5px;padding-left:10px}
+.rail button.add{font-size:11px}
+.rail input{border-radius:9px}
+.list li{border-bottom:2px dashed var(--line-2)}
+
+/* 底部弹层 */
+.sheet{
+  background:#FDF7EA;border-top:3px solid var(--stroke);
+  border-radius:26px 26px 0 0;box-shadow:0 -10px 30px rgba(107,79,52,.2);
+}
+.grab{background:#D9BE98}
+.sheet h2{color:var(--ink)}
+.row{border-bottom:2px dashed var(--line-2)}
+
+/* 底部标签：图3 的一排描边小卡片 */
+.tabbar{
+  height:72px;padding:8px 8px 10px;gap:6px;
+  background:#FDF7EA;border-top:2px solid var(--stroke);box-shadow:none;
+}
+.tabbar button{
+  border:2px solid var(--stroke);border-radius:14px;background:var(--card);
+  color:#9A8469;font-size:10px;letter-spacing:.5px;gap:1px;
+  box-shadow:0 3px 0 var(--shadow);
+}
+.tabbar button.on{
+  background:#FBE3DA;color:var(--ink);border-color:#C0816C;box-shadow:0 3px 0 #E7C3B5;
+}
+.tabbar button.on::before{display:none}
+.tabbar .ti{filter:none;opacity:1;font-size:18px;display:flex;align-items:center;justify-content:center}
+.tabbar .ti svg{width:19px;height:19px;display:block}
+.tabbar button.on .ti{filter:none;transform:translateY(-1px)}
+
+/* 提示条 / 大图层 */
+.toast{
+  background:var(--card);color:var(--ink);font-weight:600;
+  border-radius:999px;box-shadow:0 3px 0 var(--shadow);
+}
+.lightbox{background:rgba(91,70,54,.62)}
+.lb-card{background:#FDF7EA}
+.lb-del{background:#FBE7DF;color:#B0745C}
+
+/* ============================================================
+   新增层：菜品照片 / 冰箱小票 / 手动添加
+   ============================================================ */
+.thumb{position:relative}
+.thumb .ico-emoji{line-height:1}
+.thumb.has-img{padding:0}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;border-radius:12px}
+.thumb-cam{
+  position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;padding:0;
+  border:2px solid var(--stroke);border-radius:50%;background:#FFFDF6;
+  font-size:10px;line-height:1;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 2px 0 var(--shadow);z-index:2;
+}
+body.friend .thumb-cam{display:none!important}
+.detail-hero .big{position:relative;overflow:hidden;padding:0}
+.detail-hero .big.has-img{font-size:0}
+.detail-hero .big img{width:100%;height:100%;object-fit:cover;display:block;border-radius:12px}
+.hero-photo-acts{display:flex;flex-direction:column;gap:7px;flex:1;min-width:0}
+.hero-photo-acts .badge{align-self:flex-start}
+.mini-btn{
+  align-self:flex-start;border:2px solid var(--stroke);border-radius:999px;
+  background:#FFFDF6;color:var(--ink);font-family:inherit;font-size:10.5px;
+  padding:4px 10px;cursor:pointer;box-shadow:0 2px 0 var(--shadow);white-space:nowrap;
+}
+.rec-chips{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 4px}
+.rec-chips .chip{font-size:11.5px;padding:5px 11px}
+.rec-empty{font-size:11px;color:var(--ink-2);padding:8px 0;letter-spacing:.5px}
+.sheet .view::-webkit-scrollbar{width:0}
+/* 弹层再长也不被屏幕底部裁掉：内部滚动，主按钮粘在底部 */
+.sheet{max-height:78%;display:flex;flex-direction:column;padding:10px 22px 18px}
+.sheet .grab{flex:none;margin-bottom:10px}
+.sheet .view{flex:1;min-height:0;max-height:none;overflow-y:auto;padding-bottom:2px}
+.sheet .view > .cook-done{position:sticky;bottom:0;z-index:2}
+#catMover{cursor:pointer}
+</style>
+</head>
+<body>
+<div class="phone">
+
+<!-- ==================== 厨房 ==================== -->
+<section class="screen active" id="s-kitchen">
+<svg class="scene" viewBox="0 0 390 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="floral" width="44" height="44" patternUnits="userSpaceOnUse">
+      <g opacity=".55">
+        <g fill="#F2D3C6" stroke="#E2BDB0" stroke-width=".5">
+          <circle cx="11" cy="8" r="2.7"/><circle cx="15" cy="12" r="2.7"/>
+          <circle cx="11" cy="16" r="2.7"/><circle cx="7" cy="12" r="2.7"/>
+        </g>
+        <circle cx="11" cy="12" r="1.6" fill="#F7E3B8" stroke="none"/>
+        <path d="M11 18q-7 2-8 8 7 0 8-8zM11 18q7 2 8 8-7 0-8-8z" fill="#CDD9BC" stroke="#BCCBA9" stroke-width=".5"/>
+        <g fill="#F7E6C4" stroke="#E3D2AE" stroke-width=".5">
+          <circle cx="33" cy="31" r="2"/><circle cx="36" cy="34" r="2"/>
+          <circle cx="33" cy="37" r="2"/><circle cx="30" cy="34" r="2"/>
+        </g>
+        <circle cx="33" cy="34" r="1.2" fill="#E8C98E" stroke="none"/>
+        <path d="M28 22q3 3 6 2M36 43q2-4 5-4" stroke="#BCCBA9" stroke-width=".9" fill="none"/>
+        <circle cx="24" cy="6" r="1" fill="#E2BDB0" stroke="none"/>
+        <circle cx="40" cy="14" r="1" fill="#E2BDB0" stroke="none"/>
+      </g>
+    </pattern>
+    <pattern id="tile" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#F6EDDC" stroke="none"/>
+      <path d="M0 0h20M0 0v20" stroke="#E5D7BD" stroke-width="1" fill="none"/>
+    </pattern>
+    <linearGradient id="sun" x1="0" y1="0" x2=".7" y2="1">
+      <stop offset="0" stop-color="#FFF8E4" stop-opacity=".48"/>
+      <stop offset=".5" stop-color="#FFF8E4" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#FFF8E4" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="rough" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#rough)" stroke="#8A6A4E" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+
+    <!-- 天花板 / 碎花墙 / 木地板 -->
+    <g stroke="none">
+      <rect x="0" y="0" width="390" height="62" fill="#F5E5C8"/>
+      <rect x="0" y="62" width="390" height="490" fill="#FAEEDC"/>
+      <rect x="0" y="62" width="390" height="490" fill="url(#floral)"/>
+      <rect x="0" y="544" width="390" height="10" fill="#EAD5B0"/>
+      <rect x="0" y="554" width="390" height="246" fill="#E2B88C"/>
+    </g>
+    <g stroke="#D9B98C" stroke-width="1.4" fill="none">
+      <path d="M0 30h390M0 58h390"/>
+      <path d="M78 0 40 30M196 0 172 30M300 0 332 30"/>
+    </g>
+    <path d="M0 62h390M0 544h390" stroke="#C9A77C" stroke-width="1.5"/>
+    <g stroke="#C79B6C" stroke-width="1.2" opacity=".7" fill="none">
+      <path d="M0 592h390M0 634h390M0 680h390M0 732h390M0 786h390"/>
+      <path d="M96 554v38M268 592v42M148 634v46M332 680v52M62 732v54M222 786v14"/>
+    </g>
+
+    <!-- 窗户 + 碎花窗帘 + 窗台花 -->
+    <g transform="translate(-108,0)">
+      <rect x="266" y="94" width="114" height="152" rx="5" fill="#F5E5C8" stroke-width="2.4"/>
+      <rect x="274" y="102" width="98" height="136" fill="#DCEEF0" stroke-width="1.6"/>
+      <g stroke="none">
+        <circle cx="300" cy="126" r="11" fill="#FBF7E9" opacity=".85"/>
+        <circle cx="310" cy="130" r="8" fill="#FBF7E9" opacity=".85"/>
+        <path d="M274 190q18-16 34-6 14-16 30-6 14-10 34 4v56H274z" fill="#BFD9BE" opacity=".85"/>
+        <circle cx="292" cy="184" r="8" fill="#A9C9A8" opacity=".7"/>
+        <circle cx="348" cy="180" r="10" fill="#A9C9A8" opacity=".7"/>
+      </g>
+      <path d="M323 102v136M274 170h98" stroke-width="4"/>
+      <rect x="260" y="242" width="126" height="9" rx="3" fill="#EAD5B0" stroke-width="1.8"/>
+      <path d="M254 86h134" stroke-width="4.5"/>
+      <circle cx="254" cy="86" r="4.5" fill="#D2A574"/>
+      <circle cx="388" cy="86" r="4.5" fill="#D2A574"/>
+      <path d="M262 90q-6 76 6 148h-22q8-76 0-148z" fill="#FDF7EA"/>
+      <path d="M378 90q6 76-6 148h22q-8-76 0-148z" fill="#FDF7EA"/>
+      <g stroke="none" fill="#EFBDB2" opacity=".7">
+        <circle cx="256" cy="116" r="2.4"/><circle cx="252" cy="150" r="2.4"/>
+        <circle cx="256" cy="188" r="2.4"/><circle cx="382" cy="122" r="2.4"/>
+        <circle cx="386" cy="160" r="2.4"/><circle cx="382" cy="202" r="2.4"/>
+      </g>
+      <path d="M352 242q-10-14-2-24 8 8 8 24z" fill="#A9CFB8"/>
+      <path d="M352 242q10-12 4-22-8 8-8 22z" fill="#BFD9BE"/>
+      <circle cx="348" cy="216" r="4" fill="#EFBDB2"/>
+      <circle cx="358" cy="220" r="3.5" fill="#EFBDB2"/>
+      <path d="M338 242h28l-4 16h-20z" fill="#E8A9A0"/>
+      <path d="M336 242h32" stroke-width="2"/>
+    </g>
+
+    <!-- 阳光光束（从窗户斜洒到地板） -->
+    <g fill="#FFFDF0" stroke="none">
+      <path d="M170 258 L216 258 L128 554 L52 554 z" opacity=".6"/>
+      <path d="M236 258 L262 258 L232 554 L190 554 z" opacity=".48"/>
+      <path d="M262 258 L276 258 L300 554 L278 554 z" opacity=".34"/>
+      <ellipse cx="130" cy="650" rx="145" ry="40" opacity=".35"/>
+    </g>
+
+
+    <!-- 挂钟 -->
+    <g transform="translate(-46,0)">
+      <circle cx="146" cy="112" r="25" fill="#FDF7EA" stroke-width="2.2"/>
+      <circle cx="146" cy="112" r="19" fill="none" stroke="#D9BE98" stroke-width="1.2"/>
+      <g stroke-width="1.6" fill="none">
+        <path d="M146 96v3M146 125v3M130 112h3M159 112h3"/>
+        <path d="M146 112v-9M146 112l7 5" stroke-width="2.2"/>
+      </g>
+      <circle cx="146" cy="112" r="2.2" fill="#8A6A4E" stroke="none"/>
+    </g>
+
+    <!-- 回忆相框（点它进回忆） -->
+    <g>
+      <path d="M74 158v8" stroke-width="1.4"/>
+      <rect x="44" y="166" width="60" height="50" rx="3" fill="#D2A574" stroke-width="2"/>
+      <rect x="49" y="171" width="50" height="40" rx="2" fill="#FDF7EA" stroke-width="1.4"/>
+      <path d="M74 198c-8-6-13-9-13-14a6.5 6.5 0 0 1 13-3 6.5 6.5 0 0 1 13 3c0 5-5 8-13 14z" fill="#E88F86" stroke="#C57A70" stroke-width="1.2"/>
+    </g>
+
+    <!-- 心形小画 -->
+    <g transform="translate(78,-4)">
+      <rect x="222" y="132" width="34" height="40" rx="2" fill="#FDF7EA" stroke-width="1.8"/>
+      <path d="M239 172v-8" stroke-width="1.2"/>
+      <path d="M239 154c-6-4-9-7-9-11a4.5 4.5 0 0 1 9-2 4.5 4.5 0 0 1 9 2c0 4-3 7-9 11z" fill="#E88F86" stroke-width="1.1"/>
+    </g>
+
+    <!-- 挂钩 + 木勺 + 罐子 -->
+    <g transform="translate(140,8)">
+      <rect x="198" y="180" width="46" height="6" rx="3" fill="#D2A574" stroke-width="1.6"/>
+      <circle cx="206" cy="190" r="2.5" fill="#8A6A4E"/>
+      <circle cx="222" cy="190" r="2.5" fill="#8A6A4E"/>
+      <circle cx="238" cy="190" r="2.5" fill="#8A6A4E"/>
+      <path d="M206 192v10M222 192v8M238 192v12" stroke-width="1.6" fill="none"/>
+      <ellipse cx="206" cy="209" rx="7" ry="10" fill="#D2A574"/>
+      <path d="M216 200h12l-2 16h-8z" fill="#A9CFB8"/>
+      <path d="M234 204h8v14h-8z" fill="#F3B9AE"/>
+    </g>
+    <g transform="translate(140,8)">
+      <path d="M150 246h92v6h-92z" fill="#D2A574" stroke-width="1.8"/>
+      <path d="M156 252v9M236 252v9" stroke-width="2.2" fill="none"/>
+      <rect x="156" y="222" width="16" height="24" rx="3" fill="#F3E3C4"/>
+      <rect x="155" y="219" width="18" height="5" rx="2" fill="#C9A77C"/>
+      <rect x="178" y="214" width="18" height="32" rx="3" fill="#EFC3B6"/>
+      <rect x="177" y="211" width="20" height="5" rx="2" fill="#D99084"/>
+      <rect x="202" y="226" width="16" height="20" rx="3" fill="#A9CFB8"/>
+      <path d="M224 246v-14q0-8 8-8t8 8" fill="none" stroke-width="2"/>
+      <path d="M240 232h6" stroke-width="2" fill="none"/>
+    </g>
+
+    <!-- 冰箱顶上的茶壶 / 杯子 / 花瓶 -->
+    <g>
+      <path d="M40 250v-16q0-10 12-10t12 10v16z" fill="#F3B9AE"/>
+      <path d="M64 232q10 0 8 8" fill="none" stroke-width="2.4"/>
+      <path d="M46 224q6-6 12 0" fill="none" stroke-width="2"/>
+      <rect x="44" y="218" width="16" height="4" rx="2" fill="#D99084"/>
+      <rect x="76" y="232" width="18" height="18" rx="3" fill="#A9CFB8"/>
+      <path d="M94 236q8 0 6 7t-6 5" fill="none" stroke-width="2"/>
+      <path d="M108 250v-16q0-8 8-8t8 8v16z" fill="#D8C48F"/>
+      <path d="M116 226v-14M116 216q-8-6-10-12M116 216q8-6 10-12" fill="none" stroke-width="1.6"/>
+      <circle cx="104" cy="202" r="3.4" fill="#EFBDB2" stroke="none"/>
+      <circle cx="128" cy="202" r="3.4" fill="#EFBDB2" stroke="none"/>
+      <circle cx="116" cy="208" r="3.4" fill="#EFBDB2" stroke="none"/>
+    </g>
+
+    <!-- 复古奶油冰箱（点它进冰箱） -->
+    <g>
+      <ellipse cx="84" cy="550" rx="64" ry="8" fill="#A97C4E" opacity=".2" stroke="none"/>
+      <rect x="22" y="250" width="124" height="298" rx="18" fill="#F8EBCB" stroke-width="2.4"/>
+      <path d="M30 268q0-14 14-14h76q14 0 14 14" fill="none" stroke="#E5D2AC" stroke-width="3"/>
+      <path d="M22 336h124" stroke-width="2.2" fill="none"/>
+      <rect x="126" y="288" width="8" height="34" rx="4" fill="#B9BCC0" stroke-width="1.4"/>
+      <rect x="126" y="356" width="8" height="58" rx="4" fill="#B9BCC0" stroke-width="1.4"/>
+      <g fill="#C9A77C" stroke="none">
+        <circle cx="48" cy="292" r="2.4"/><circle cx="58" cy="292" r="2.4"/>
+        <circle cx="68" cy="292" r="2.4"/><circle cx="78" cy="292" r="2.4"/>
+      </g>
+      <path d="M100 254 62 336M120 348 96 400" stroke="#FFF8E6" stroke-width="7" opacity=".55" fill="none"/>
+      <g transform="rotate(-4 72 386)">
+        <rect x="48" y="362" width="48" height="46" rx="2" fill="#FFFDF6" stroke-width="1.4"/>
+        <rect x="54" y="368" width="36" height="26" rx="1" fill="#F6C9BE" stroke="none"/>
+        <circle cx="63" cy="376" r="3.4" fill="#E8A9A0" stroke="none"/>
+        <circle cx="80" cy="382" r="4.2" fill="#D99084" stroke="none"/>
+        <circle cx="72" cy="362" r="3" fill="#E8A9A0" stroke="none"/>
+      </g>
+      <g transform="rotate(4 96 430)">
+        <rect x="76" y="414" width="40" height="34" rx="2" fill="#FFFDF6" stroke-width="1.4"/>
+        <rect x="81" y="419" width="30" height="20" rx="1" fill="#BFD9C7" stroke="none"/>
+        <circle cx="91" cy="426" r="3" fill="#8FB79B" stroke="none"/>
+        <circle cx="102" cy="430" r="3.6" fill="#A9CFB8" stroke="none"/>
+        <circle cx="96" cy="414" r="3" fill="#A9CFB8" stroke="none"/>
+      </g>
+      <circle cx="48" cy="470" r="7" fill="#F3B9AE" stroke-width="1.2"/>
+      <circle cx="48" cy="470" r="2.5" fill="#F6DE9E" stroke="none"/>
+    </g>
+
+    <!-- 瓷砖挡墙 -->
+    <g>
+      <rect x="230" y="288" width="146" height="68" fill="url(#tile)" stroke-width="1.8"/>
+      <path d="M230 288h146" stroke-width="2" fill="none"/>
+    </g>
+
+    <!-- 台面上的小锅 + 蒸汽 -->
+    <g>
+      <path d="M262 330q-4-6 0-12M274 328q-4-6 0-12M286 330q-4-6 0-12" fill="none" stroke="#FFFDF6" stroke-width="2.4" opacity=".9"/>
+      <path d="M250 342q2 14 22 14t22-14z" fill="#F3B9AE" stroke-width="1.8"/>
+      <ellipse cx="272" cy="342" rx="22" ry="5" fill="#E88F86" stroke-width="1.6"/>
+      <ellipse cx="272" cy="340" rx="18" ry="3.5" fill="#F6D9CC" stroke-width="1.2"/>
+      <path d="M294 342q12-2 12 2" fill="none" stroke-width="2.4"/>
+    </g>
+
+
+    <!-- 中间的木备餐台 + 粉色厨师机 + 花 -->
+    <g>
+      <ellipse cx="190" cy="550" rx="44" ry="7" fill="#A97C4E" opacity=".18" stroke="none"/>
+      <rect x="150" y="452" width="82" height="10" rx="3" fill="#D2A574" stroke-width="2"/>
+      <rect x="156" y="462" width="70" height="86" fill="#E2BC8B" stroke-width="2"/>
+      <path d="M156 492h70M156 522h70" stroke-width="1.4" fill="none"/>
+      <g fill="#A97C4E" stroke="none">
+        <circle cx="191" cy="482" r="3"/><circle cx="191" cy="512" r="3"/><circle cx="191" cy="538" r="3"/>
+      </g>
+      <path d="M158 452 L158 432 Q158 423 167 423 L195 423 Q204 423 204 432 L204 452 Z" fill="#F3B9AE" stroke-width="1.8"/>
+      <circle cx="164" cy="419" r="7" fill="#E8A9A0" stroke-width="1.6"/>
+      <circle cx="198" cy="419" r="7" fill="#E8A9A0" stroke-width="1.6"/>
+      <path d="M164 415 Q181 404 198 415 L198 422 Q181 414 164 422 Z" fill="#E8A9A0" stroke-width="1.6"/>
+      <circle cx="181" cy="438" r="9" fill="#FFFDF6" stroke-width="1.6"/>
+      <circle cx="177" cy="435" r="1.4" fill="#8A6A4E" stroke="none"/>
+      <circle cx="185" cy="435" r="1.4" fill="#8A6A4E" stroke="none"/>
+      <circle cx="177" cy="441" r="1.4" fill="#8A6A4E" stroke="none"/>
+      <circle cx="185" cy="441" r="1.4" fill="#8A6A4E" stroke="none"/>
+      <path d="M158 442 q-9 3 -7 10" fill="none" stroke-width="1.6"/>
+      <path d="M212 452v-14q0-7 7-7t7 7v14z" fill="#D8C48F" stroke-width="1.6"/>
+      <path d="M219 438v-12M219 430q-7-5-8-10M219 430q7-5 8-10" fill="none" stroke-width="1.3"/>
+      <circle cx="210" cy="418" r="3.2" fill="#EFBDB2" stroke="none"/>
+      <circle cx="228" cy="418" r="3.2" fill="#EFBDB2" stroke="none"/>
+      <circle cx="219" cy="424" r="3.2" fill="#EFBDB2" stroke="none"/>
+      
+      
+      
+      
+    </g>
+
+    <!-- 薄荷绿灶台烤箱（点它进菜单） -->
+    <g>
+      <ellipse cx="302" cy="550" rx="70" ry="8" fill="#A97C4E" opacity=".2" stroke="none"/>
+      <rect x="236" y="368" width="132" height="180" rx="9" fill="#A9CFB8" stroke-width="2.4"/>
+      <rect x="230" y="356" width="144" height="16" rx="5" fill="#C2DDC8" stroke-width="2.2"/>
+      <ellipse cx="264" cy="364" rx="15" ry="4.5" fill="#6E8F7D" stroke-width="1.4"/>
+      <ellipse cx="336" cy="364" rx="15" ry="4.5" fill="#6E8F7D" stroke-width="1.4"/>
+      <path d="M256 364h16M270 360v8M328 364h16M336 360v8" stroke-width="1.2" fill="none"/>
+      <rect x="240" y="376" width="124" height="30" rx="5" fill="#BDDCC8" stroke-width="1.8"/>
+      <g fill="#FDF7EA" stroke-width="1.5">
+        <circle cx="256" cy="391" r="6"/><circle cx="278" cy="391" r="6"/>
+        <circle cx="312" cy="391" r="6"/><circle cx="334" cy="391" r="6"/>
+      </g>
+      <path d="M256 387v3M278 387v3M312 387v3M334 387v3" stroke-width="1.2" fill="none"/>
+      <rect x="246" y="412" width="112" height="86" rx="7" fill="#BDDCC8" stroke-width="2.2"/>
+      <rect x="256" y="422" width="92" height="52" rx="5" fill="#7E9E8C" stroke-width="1.8"/>
+      <path d="M262 428h24M298 428h12M262 468h24" stroke="#BFD9C7" stroke-width="2" opacity=".6" fill="none"/>
+      <path d="M274 410h34v30q-17 5-34 0z" fill="#F6D9CC" stroke-width="1.4"/>
+      <path d="M278 418h26M278 426h26" stroke="#E8BAAE" stroke-width="1.2" fill="none"/>
+      <path d="M270 410h42" stroke-width="2.4" fill="none"/>
+      <rect x="246" y="506" width="112" height="34" rx="5" fill="#BDDCC8" stroke-width="2"/>
+      <rect x="286" y="518" width="32" height="6" rx="3" fill="#8FB79B" stroke-width="1.2"/>
+    </g>
+
+    <!-- 菱纹地毯 -->
+    <g>
+      <path d="M62 632h266v132H62z" fill="#F6E6CA" stroke-width="2.2"/>
+      <path d="M50 640h6M50 664h6M50 688h6M50 712h6M50 736h6M50 756h6
+               M334 640h6M334 664h6M334 688h6M334 712h6M334 736h6M334 756h6" stroke="#DCC29C" stroke-width="2" fill="none"/>
+      <g stroke="#E4CDA6" stroke-width="1.6" fill="none" opacity=".9">
+        <path d="M62 656 96 620M96 688 130 652M130 720 164 684M164 752 198 716M198 764 232 728M232 764 266 728M266 764 300 728M300 764 328 736
+                 M96 620 62 656M130 652 96 688M164 684 130 720M198 716 164 752
+                 M96 656 130 692M130 692 164 728M164 728 198 764
+                 M130 656 164 692M164 692 198 728M198 728 232 764
+                 M164 656 198 692M198 692 232 728M232 728 266 764
+                 M198 656 232 692M232 692 266 728M266 728 300 764
+                 M232 656 266 692M266 692 300 728M300 728 328 756
+                 M266 656 300 692M300 692 328 724"/>
+      </g>
+      <rect x="62" y="632" width="266" height="132" fill="none" stroke="#E0BFA0" stroke-width="1.6"/>
+      <g fill="#E7AFA3" stroke="none" opacity=".8">
+        <circle cx="120" cy="670" r="4"/><circle cx="270" cy="670" r="4"/>
+        <circle cx="195" cy="700" r="5"/><circle cx="90" cy="730" r="3"/><circle cx="300" cy="730" r="3"/>
+      </g>
+      <g fill="#A9CFB8" stroke="none" opacity=".8">
+        <circle cx="150" cy="688" r="2.5"/><circle cx="240" cy="688" r="2.5"/>
+        <circle cx="160" cy="650" r="2.5"/><circle cx="230" cy="650" r="2.5"/>
+      </g>
+    </g>
+
+  </g>
+
+<!-- 唯一的一只猫：照照片画的灰白长毛猫（会走来走去 + 摇尾巴） -->
+
+  <rect x="156" y="326" width="44" height="60" rx="3" fill="#FFFDF6" stroke-width="1.8"/>
+      <rect x="156" y="326" width="44" height="14" rx="3" fill="#E8A9A0" stroke-width="1.6"/>
+      <circle cx="165" cy="326" r="2.6" fill="#C98A80" stroke-width="1.2"/>
+      <circle cx="191" cy="326" r="2.6" fill="#C98A80" stroke-width="1.2"/>
+      <path d="M162 352 h32 M162 360 h24 M162 368 h28" stroke="#C9B391" stroke-width="1.8" fill="none"/>
+      <path d="M178 381 c-5-4-8-6-8-9 a4 4 0 0 1 8-2 4 4 0 0 1 8 2 c0 3-3 5-8 9z" fill="#E88F86" stroke-width="1.2"/>
+  <rect x="0" y="0" width="390" height="560" fill="url(#sun)" stroke="none"/>
+</svg>
+
+<div class="khead">
+  <div><h1>喵来了饭</h1><p class="sub" id="shopName" title="点一下，改成你们自己的厨房名">两个人的小厨房</p></div>
+  <button class="avatar" id="avatarBtn" title="厨房与成员 · 邀请码">我</button>
+</div>
+
+<button class="hot" data-go="fridge" style="left:24px;top:252px;width:122px;height:296px" aria-label="冰箱"></button>
+<button class="hot" data-go="menu" style="left:234px;top:356px;width:134px;height:192px" aria-label="灶台"></button>
+<button class="hot owner-only" id="hotFrame" data-go="memory" style="left:36px;top:158px;width:78px;height:68px" aria-label="回忆墙"></button>
+<button class="hot" id="hotCat" style="left:160px;top:612px;width:72px;height:100px" aria-label="猫"></button>
+
+<div class="tag owner-only" style="left:75px;top:138px">回忆墙 ↗</div>
+<div class="tag" style="left:85px;top:228px">家里有什么</div>
+<div class="tag" style="left:301px;top:286px">今天做什么</div>
+</section>
+
+<!-- ==================== 冰箱 ==================== -->
+<section class="screen" id="s-fridge">
+  <div class="page">
+    <div class="bar">
+      <button class="back" data-back>←</button>
+      <div><h2>冰箱</h2><p>家里还有 11 样</p></div>
+      <span class="count">11</span>
+    </div>
+    <div class="scroll">
+      <button class="scan owner-only" id="scanReceipt" type="button">
+        <span class="scan-ico">📷</span>
+        <span><b>拍一张小票</b><em>自动认出买了什么，你再确认一遍</em></span>
+      </button>
+      <button class="add owner-only" id="addIngredient" type="button">＋ 手动添加</button>
+
+      <div class="cat">蔬菜 <i>4</i></div>
+      <ul class="list">
+        <li><span class="ico">🍅</span><span class="nm">番茄</span><span class="qty">3 个</span></li>
+        <li><span class="ico">🥬</span><span class="nm">青菜</span><span class="low">快没了</span></li>
+        <li><span class="ico">🧅</span><span class="nm">小葱</span><span class="qty">1 把</span></li>
+        <li><span class="ico">🍄</span><span class="nm">香菇</span><span class="qty">6 朵</span></li>
+      </ul>
+
+      <div class="cat">肉蛋 <i>2</i></div>
+      <ul class="list">
+        <li><span class="ico">🥚</span><span class="nm">鸡蛋</span><span class="qty">6 个</span></li>
+        <li><span class="ico">🍗</span><span class="nm">鸡腿</span><span class="low">快没了</span></li>
+      </ul>
+
+      <div class="cat">调料 <i>5</i></div>
+      <ul class="list">
+        <li><span class="ico">🧄</span><span class="nm">蒜</span><span class="qty">1 头</span></li>
+        <li><span class="ico">🫙</span><span class="nm">生抽</span><span class="qty">半瓶</span></li>
+        <li><span class="ico">🫙</span><span class="nm">老抽</span><span class="qty">半瓶</span></li>
+        <li><span class="ico">🧂</span><span class="nm">盐</span><span class="qty">1 袋</span></li>
+        <li><span class="ico">🍬</span><span class="nm">糖</span><span class="qty">1 罐</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 点单板 ==================== -->
+<section class="screen" id="s-orders">
+  <div class="page">
+    <div class="bar">
+      <div>
+        <h2>点单板</h2>
+        <p class="owner-only">3 个人在等</p>
+        <p class="friend-only">你点的，他们看得到</p>
+      </div>
+      <span class="count owner-only">5 单</span>
+    </div>
+    <div class="scroll">
+      <div id="ordersOwner">
+        <div class="order">
+          <div class="who">阿May · 昨天 21:30</div>
+          <b>番茄牛腩</b>
+          <div class="acts"><button>跳过</button><button class="pri">接单</button></div>
+        </div>
+
+        <div class="order">
+          <div class="who">小鹿 · 今天 12:04</div>
+          <b>蛋炒饭</b>
+          <div class="acts"><button>跳过</button><button class="pri">接单</button></div>
+        </div>
+
+        <div class="order">
+          <div class="who">老周 · 今天 09:12</div>
+          <b>葱油拌面</b>
+          <div class="acts"><button>跳过</button><button class="pri">接单</button></div>
+        </div>
+
+        <div class="cat">已接单 <i>2</i></div>
+        <ul class="list">
+          <li><span class="ico">🥬</span><span class="nm">蒜蓉青菜</span><span class="qty">她接的 · 今天做</span></li>
+          <li><span class="ico">🍜</span><span class="nm">葱油拌面</span><span class="qty">他接的 · 明天</span></li>
+        </ul>
+
+        <div class="cat">吃过 <i>最近</i></div>
+        <ul class="list">
+          <li><span class="ico">🍚</span><span class="nm">蛋炒饭</span><span class="qty">11月23日</span></li>
+          <li><span class="ico">🍲</span><span class="nm">玉米排骨汤</span><span class="qty">11月12日</span></li>
+        </ul>
+      </div>
+
+      <div id="ordersFriend">
+        <p class="fnote">你点的单会直接进他们的点单板。<br>这里只能点，不能改。</p>
+        <div class="cat">我点的 <i>2</i></div>
+        <ul class="list" id="friendOrders">
+          <li><span class="ico">🥩</span><span class="nm">番茄牛腩</span><span class="qty">今天 · 等接单</span></li>
+          <li><span class="ico">🍜</span><span class="nm">葱油拌面</span><span class="qty">昨天 · 已接单</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 菜单 ==================== -->
+<section class="screen" id="s-menu">
+  <div class="page">
+    <div class="bar">
+      <div>
+        <h2>菜单</h2>
+        <p class="owner-only">今天能做 4 道</p>
+        <p class="friend-only">点一道，等他们接单</p>
+      </div>
+      <span class="count">6 道</span>
+    </div>
+    <div class="menu-body">
+      <nav class="rail" id="rail">
+        <button class="on" data-cat="全部">全部 <span class="n">6</span></button>
+        <button data-cat="荤菜">荤菜 <span class="n">2</span></button>
+        <button data-cat="素菜">素菜 <span class="n">2</span></button>
+        <button data-cat="主食">主食 <span class="n">2</span></button>
+        <button data-cat="汤">汤 <span class="n">0</span></button>
+        <button class="add owner-only" id="railAdd">＋ 新分类</button>
+      </nav>
+
+      <div class="scroll" id="dishList">
+        <p class="dtip" style="margin:0 0 10px">点菜名或图片 → 进详情页，看食材和做菜教程 ↗</p>
+        <article class="dish ready" data-cat="素菜" data-ing="番茄、鸡蛋、盐">
+          <div class="thumb"><span class="ico-emoji">🍅</span><button class="thumb-cam owner-only" type="button" title="给这道菜拍照／选图">📷</button></div>
+          <div class="info"><b>番茄炒蛋</b><span class="badge">食材齐了</span><em>做过 8 次 · 她最常做</em></div>
+          <button class="cook">做这道</button><button class="cook orderbtn">点这道</button>
+        </article>
+
+        <article class="dish ready" data-cat="主食" data-ing="小葱、生抽、糖">
+          <div class="thumb"><span class="ico-emoji">🍜</span><button class="thumb-cam owner-only" type="button" title="给这道菜拍照／选图">📷</button></div>
+          <div class="info"><b>葱油拌面</b><span class="badge">食材齐了</span><em>做过 3 次</em></div>
+          <button class="cook">做这道</button><button class="cook orderbtn">点这道</button>
+        </article>
+
+        <article class="dish miss" data-cat="荤菜" data-ing="番茄、牛腩、生抽" data-tip="https://www.xiachufang.com/search/?keyword=番茄牛腩">
+          <div class="thumb"><span class="ico-emoji">🥩</span><button class="thumb-cam owner-only" type="button" title="给这道菜拍照／选图">📷</button></div>
+          <div class="info"><b>番茄牛腩</b><span class="badge miss">还差牛腩</span><em>没做过 · 阿May 点了</em></div>
+          <button class="cook" disabled>缺料</button><button class="cook orderbtn">点这道</button>
+        </article>
+
+        <article class="dish ready" data-cat="素菜" data-ing="青菜、蒜、盐">
+          <div class="thumb"><span class="ico-emoji">🥬</span><button class="thumb-cam owner-only" type="button" title="给这道菜拍照／选图">📷</button></div>
+          <div class="info"><b>蒜蓉青菜</b><span class="badge">食材齐了</span><em>做过 5 次</em></div>
+          <button class="cook">做这道</button><button class="cook orderbtn">点这道</button>
+        </article>
+
+        <article class="dish ready" data-cat="主食" data-ing="鸡蛋、小葱、盐">
+          <div class="thumb"><span class="ico-emoji">🍚</span><button class="thumb-cam owner-only" type="button" title="给这道菜拍照／选图">📷</button></div>
+          <div class="info"><b>蛋炒饭</b><span class="badge">食材齐了</span><em>做过 12 次 · 深夜常客</em></div>
+          <button class="cook">做这道</button><button class="cook orderbtn">点这道</button>
+        </article>
+
+        <article class="dish miss" data-cat="荤菜" data-ing="鸡腿、香菇、淀粉">
+          <div class="thumb"><span class="ico-emoji">🍗</span><button class="thumb-cam owner-only" type="button" title="给这道菜拍照／选图">📷</button></div>
+          <div class="info"><b>香菇滑鸡</b><span class="badge miss">还差淀粉</span><em>没做过</em></div>
+          <button class="cook" disabled>缺料</button><button class="cook orderbtn">点这道</button>
+        </article>
+
+        <p class="empty" id="dishEmpty" hidden>这个分类还没有菜</p>
+      </div>
+    </div>
+    <button class="adddish owner-only" id="addDish" aria-label="加一道菜">＋</button>
+  </div>
+</section>
+
+<!-- ==================== 菜品详情 ==================== -->
+<section class="screen" id="s-detail">
+  <div class="page">
+    <div class="bar">
+      <button class="back" data-back="menu">←</button>
+      <div><h2 id="dtName">菜名</h2><p>每一道菜都有自己的详情页</p></div>
+      <span class="count" id="dtCat">素菜</span>
+    </div>
+    <div class="scroll">
+      <div class="detail-hero">
+        <div class="big" id="dtIcon">🍅</div>
+        <div class="hero-photo-acts">
+          <span class="badge" id="dtBadge">食材齐了</span>
+          <p class="dtip" style="margin:8px 0 7px">下面是这道菜的教程和食材，点开就能照着做。</p>
+          <div class="owner-only" style="display:flex;gap:7px;flex-wrap:wrap">
+            <button class="mini-btn" id="dtPhotoBtn" type="button">📷 拍照／换张图</button>
+            <button class="mini-btn" id="dtPhotoClear" type="button">恢复表情</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dsec">
+        <h3>这道菜</h3>
+        <div class="drow"><span class="k">菜名</span><span class="v" id="dtName2">—</span></div>
+        <div class="drow"><span class="k">分类</span><span class="v" id="dtCat2">—</span></div>
+        <div class="drow"><span class="k">食材</span><span class="v" id="dtIng">—</span></div>
+        <div class="drow"><span class="k">记录</span><span class="v" id="dtTimes">—</span></div>
+      </div>
+
+      <div class="dsec tut">
+        <h3>做菜教程 🔗</h3>
+        <p class="dtip">下厨房 / B站 / 小红书的链接都能存，朋友点开就能看。</p>
+        <div id="dtLinkBox"></div>
+        <div class="owner-only" id="dtEdit">
+          <div class="presets" id="dtPresets"></div>
+          <div class="joinrow" style="margin-top:8px">
+            <input id="dtUrl" placeholder="粘贴教程链接 https://…">
+            <button id="dtSave">保存</button>
+          </div>
+          <button class="add" id="dtClear" style="margin:10px 0 0">清除链接</button>
+          <p class="dtip">只有主人能改教程链接；朋友只能点开。</p>
+        </div>
+      </div>
+
+      <div class="detail-acts">
+        <button class="cook" id="dtCook">做这道</button>
+        <button class="cook orderbtn" id="dtOrder">点这道</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 回忆 ==================== -->
+<section class="screen" id="s-memory">
+  <div class="page">
+    <div class="bar">
+      <div><h2>回忆</h2><p>墙上挂着 12 张</p></div>
+      <span class="count">12 张</span>
+    </div>
+    <div class="scroll">
+      <p class="fnote owner-only">点照片可以看大图 · 右下角 ＋ 加一张新回忆（支持从相册选图）</p>
+      <div class="photos">
+        <figure class="photo">
+          <div class="pic">🍲</div>
+          <figcaption class="cap"><b>番茄牛腩</b>11月24日 · 她做的</figcaption>
+        </figure>
+        <figure class="photo">
+          <div class="pic">🍜</div>
+          <figcaption class="cap"><b>葱油拌面</b>11月20日 · 他做的</figcaption>
+        </figure>
+        <figure class="photo">
+          <div class="pic">🍲</div>
+          <figcaption class="cap"><b>玉米排骨汤</b>11月12日 · 一起做的</figcaption>
+        </figure>
+        <figure class="photo">
+          <div class="pic">🍚</div>
+          <figcaption class="cap"><b>蛋炒饭</b>11月3日 · 深夜</figcaption>
+        </figure>
+        <figure class="photo">
+          <div class="pic">🥬</div>
+          <figcaption class="cap"><b>蒜蓉青菜</b>10月28日 · 他做的</figcaption>
+        </figure>
+        <figure class="photo">
+          <div class="pic">🍗</div>
+          <figcaption class="cap"><b>香菇滑鸡</b>10月20日 · 她做的</figcaption>
+        </figure>
+      </div>
+    </div>
+    <button class="adddish owner-only" id="addMemory" aria-label="添加回忆">＋</button>
+  </div>
+</section>
+
+<!-- ==================== 弹层（猫） ==================== -->
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet">
+  <div class="grab"></div>
+  <div class="view" id="viewAdd" hidden>
+    <h2>加一道菜</h2>
+    <p class="desc">写清楚要什么，缺料会自动标出来</p>
+    <input class="cook-note" id="newName" placeholder="菜名，比如 可乐鸡翅">
+    <div class="emoji-row" id="newIcon">
+      <button class="on">🍲</button><button>🍜</button><button>🍚</button><button>🥘</button>
+      <button>🍗</button><button>🥬</button><button>🍅</button><button>🍳</button>
+    </div>
+    <div class="cat">分类</div>
+    <div class="seg" id="newCat"></div>
+    <div class="cat">要什么食材</div>
+    <input class="cook-note" id="newIng" placeholder="牛腩，土豆，生抽">
+    <div class="cat">做菜教程（选填）</div>
+    <input class="cook-note" id="newTip" placeholder="粘贴下厨房 / B站 的教程链接">
+    <div class="cat">菜品照片（选填）</div>
+    <label class="cook-photo" id="newPhoto" for="newPhotoFile" style="height:62px;margin:0">📷 拍一张 / 从相册选（不选就用表情）</label>
+    <input type="file" id="newPhotoFile" accept="image/*" hidden>
+    <button class="cook-done" id="addDone" style="margin-top:16px">存进菜单</button>
+  </div>
+
+  <div class="view" id="viewRole" hidden>
+    <h2>厨房与成员</h2>
+    <p class="desc" id="ivDesc">身份由邀请码决定，不能自己切换</p>
+    <div class="whoami">厨房：<b id="ivKitchen">两个人的小厨房</b><br>你的身份：<b id="ivRole">主人 · 发起人</b></div>
+
+    <div id="ivOwner" class="owner-only">
+      <div class="cat">发出邀请码 <i>对方用哪个码加入，就是哪个身份</i></div>
+      <div class="code">
+        <div class="cl"><b>朋友邀请码</b><small>只能看菜单、点单</small></div>
+        <b class="cv" id="codeFriend">—</b>
+        <span class="acts"><button data-copy="friend">复制</button><button data-regen="friend">换一个</button></span>
+      </div>
+      <div class="code">
+        <div class="cl"><b>主人邀请码</b><small>能改菜单、冰箱、回忆</small></div>
+        <b class="cv" id="codeOwner">—</b>
+        <span class="acts"><button data-copy="owner">复制</button><button data-regen="owner">换一个</button></span>
+      </div>
+      <p class="dtip">把码发给对方；对方输入后身份就固定了，之后不能自己切换。</p>
+    </div>
+
+    <div class="cat">用邀请码加入</div>
+    <div class="joinrow">
+      <input id="joinCode" placeholder="输入发起人给你的邀请码">
+      <button id="joinBtn">加入</button>
+    </div>
+    <div class="dtip" id="joinMsg"></div>
+
+    <div class="cat">这个厨房的成员</div>
+    <div class="members" id="ivMembers"></div>
+    <button class="reset-demo" id="demoReset">重新开始演示（清掉加入记录，回到发起人视角）</button>
+  </div>
+
+  <div class="view" id="viewCat" hidden>
+    <h2>喵</h2>
+    <p class="desc">它说</p>
+    <div class="row">「冰箱里有牛腩，别放坏了。」<span class="qty">今天</span></div>
+    <div class="row">「她昨天点了葱油拌面哦。」<span class="qty">昨天</span></div>
+    <div class="row">「你们已经 9 天没开火了。」<span class="qty">提醒</span></div>
+  </div>
+
+  <div class="view" id="viewCook" hidden>
+    <h2 id="cookDish">番茄炒蛋</h2>
+    <p class="desc" id="cookDate">今天 · 11月26日</p>
+    <label class="cook-photo" id="cookPhoto" for="cookFile">📷 点这里选出锅照（可留空用表情）</label>
+    <input type="file" id="cookFile" accept="image/*" hidden>
+    <input class="cook-note" id="cookNote" placeholder="说一句…（可以留空）">
+    <div class="seg" id="cookWho">
+      <button class="on">我做的</button><button>她做的</button><button>一起做的</button>
+    </div>
+    <button class="cook-done" id="cookDone">记进回忆</button>
+  </div>
+
+  <div class="view" id="viewMemory" hidden>
+    <h2>加一张回忆</h2>
+    <p class="desc">选一张照片，贴在回忆墙上</p>
+    <label class="cook-photo" id="memPhoto" for="memFile">📷 点这里选一张照片</label>
+    <input type="file" id="memFile" accept="image/*" hidden>
+    <input class="cook-note" id="memName" placeholder="菜名，比如 番茄牛腩" style="margin-top:10px">
+    <div class="seg" id="memWho">
+      <button class="on">我做的</button><button>她做的</button><button>一起做的</button>
+    </div>
+    <input class="cook-note" id="memNote" placeholder="说一句…（可以留空）">
+    <button class="cook-done" id="memDone" style="margin-top:14px">贴进回忆墙</button>
+  </div>
+
+  <div class="view" id="viewIng" hidden>
+    <h2>手动添一样</h2>
+    <p class="desc">写清楚名字和数量，放进冰箱清单</p>
+    <input class="cook-note" id="ingName" placeholder="食材名，比如 牛腩">
+    <input class="cook-note" id="ingQty" placeholder="数量，比如 2 份 / 300g" style="margin-top:10px">
+    <div class="cat">放到哪一类</div>
+    <div class="seg" id="ingCat"></div>
+    <button class="cook-done" id="ingDone" style="margin-top:14px">放进冰箱</button>
+  </div>
+
+  <div class="view" id="viewReceipt" hidden>
+    <h2>拍一张小票</h2>
+    <p class="desc">选张小票照片，认出买了什么，你再勾一遍</p>
+    <label class="cook-photo" id="recPhoto" for="recFile" style="height:70px">📷 点这里拍照 / 选小票</label>
+    <input type="file" id="recFile" accept="image/*" hidden>
+    <div class="cat">认出来的 <i>点一下取消或选中</i></div>
+    <div class="rec-chips" id="recChips"></div>
+    <p class="rec-empty" id="recEmpty">先拍一张小票，会认出买的东西；也可以自己在下面加。</p>
+    <div class="joinrow" style="margin-top:8px">
+      <input id="recCustom" placeholder="没认出来？自己加一样">
+      <button id="recAdd" type="button">加上</button>
+    </div>
+    <button class="cook-done" id="recDone" style="margin-top:14px">确认加入冰箱</button>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lb-card">
+    <button class="lb-x" id="lbClose">✕</button>
+    <div class="lb-pic" id="lbPic"></div>
+    <div class="lb-cap" id="lbCap"></div>
+    <button class="lb-del owner-only" id="lbDel">删掉这张回忆</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<input type="file" id="dishPhotoFile" accept="image/*" hidden>
+
+<!-- ==================== 任务栏 ==================== -->
+<nav class="tabbar">
+  <button data-tab="kitchen" class="on"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/></svg></span>厨房</button>
+  <button data-tab="orders"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span>点单</button>
+  <button data-tab="menu"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M20 12h2v3h-2M2 12h2v3H2"/><path d="M9 7c0-1 1-1.5 1-2.5M13 7c0-1 1-1.5 1-2.5"/></svg></span>菜单</button>
+  <button data-tab="memory" id="tabMemory"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 17c-3.5-2.3-5-4-5-6a2.8 2.8 0 0 1 5-1.7A2.8 2.8 0 0 1 17 11c0 2-1.5 3.7-5 6z"/></svg></span>回忆</button>
+</nav>
+
+<div class="grain"></div>
+</div>
+
+<script>
+const screens = document.querySelectorAll('.screen');
+const tabs = document.querySelectorAll('.tabbar button');
+
+/* 有菜品照片时退回表情，避免把相机角标的 📷 读成图标 */
+function dishIcon(art){
+  const t = art.querySelector('.thumb');
+  if (!t) return '🍲';
+  if (t.querySelector('img')) return '🍲';
+  const sp = t.querySelector('.ico-emoji');
+  return (sp ? sp.textContent : t.textContent).trim() || '🍲';
+}
+let newPhotoData = null;
+
+function go(id){
+  screens.forEach(s => s.classList.toggle('active', s.id === 's-' + id));
+  const tab = id === 'fridge' ? 'kitchen' : (id === 'detail' ? 'menu' : id);
+  tabs.forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  closeSheet();
+  if (typeof hideLightbox === 'function') hideLightbox();
+}
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => go(b.getAttribute('data-back') || 'kitchen'));
+tabs.forEach(b => b.onclick = () => go(b.dataset.tab));
+
+/* 弹层 */
+const sheet = document.getElementById('sheet');
+const backdrop = document.getElementById('backdrop');
+const views = { add: document.getElementById('viewAdd'), role: document.getElementById('viewRole'), cat: document.getElementById('viewCat'), cook: document.getElementById('viewCook') };
+function openView(name){
+  Object.keys(views).forEach(k => views[k].hidden = k !== name);
+  sheet.classList.add('open');
+  backdrop.classList.add('on');
+}
+function closeSheet(){
+  sheet.classList.remove('open');
+  backdrop.classList.remove('on');
+}
+document.getElementById('hotCat').onclick = () => openView('cat');
+backdrop.onclick = closeSheet;
+
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), 1800);
+}
+
+/* ---------- 菜单分类 ---------- */
+const rail = document.getElementById('rail');
+const dishEmpty = document.getElementById('dishEmpty');
+
+rail.addEventListener('click', e => {
+  const b = e.target.closest('button[data-cat]');
+  if (!b) return;
+  rail.querySelectorAll('button[data-cat]').forEach(x => x.classList.toggle('on', x === b));
+  const cat = b.dataset.cat;
+  let shown = 0;
+  document.querySelectorAll('#dishList .dish').forEach(d => {
+    const show = cat === '全部' || d.dataset.cat === cat;
+    d.hidden = !show;
+    if (show) shown++;
+  });
+  dishEmpty.hidden = shown > 0;
+});
+
+document.getElementById('railAdd').onclick = () => {
+  if (document.body.classList.contains('friend')) { toast('只有主人能加新分类'); return; }
+  if (rail.querySelector('input')) return;
+  const inp = document.createElement('input');
+  inp.placeholder = '分类名';
+  const addBtn = document.getElementById('railAdd');
+  rail.insertBefore(inp, addBtn);
+  inp.focus();
+
+  let finished = false;
+  const commit = () => {
+    if (finished) return;
+    finished = true;
+    const name = inp.value.trim();
+    inp.remove();
+    if (!name) return;
+    const b = document.createElement('button');
+    b.dataset.cat = name;
+    b.textContent = name + ' ';
+    const n = document.createElement('span');
+    n.className = 'n';
+    n.textContent = '0';
+    b.appendChild(n);
+    rail.insertBefore(b, addBtn);
+    b.click();
+  };
+  inp.addEventListener('keydown', ev => {
+    if (ev.key === 'Enter') commit();
+    if (ev.key === 'Escape') { finished = true; inp.remove(); }
+  });
+  inp.addEventListener('blur', commit);
+};
+
+/* ---------- 打卡 ---------- */
+let cooking = null;
+
+function startCook(art){
+  cooking = {
+    name: art.querySelector('.info b').textContent,
+    icon: dishIcon(art),
+    who: '我做的',
+    photo: null
+  };
+  document.getElementById('cookDish').textContent = cooking.name;
+  const d = new Date();
+  document.getElementById('cookDate').textContent = `今天 · ${d.getMonth() + 1}月${d.getDate()}日`;
+  document.getElementById('cookNote').value = '';
+  document.getElementById('cookPhoto').classList.remove('has-img');
+  document.getElementById('cookPhoto').textContent = '📷 点这里选出锅照（可留空用表情）';
+  document.querySelectorAll('#cookWho button').forEach((b, i) => b.classList.toggle('on', i === 0));
+  openView('cook');
+}
+
+function orderDish(art){
+  const li = document.createElement('li');
+  const ico = document.createElement('span');
+  ico.className = 'ico';
+  ico.textContent = dishIcon(art);
+  const nm = document.createElement('span');
+  nm.className = 'nm';
+  nm.textContent = art.querySelector('.info b').textContent;
+  const qty = document.createElement('span');
+  qty.className = 'qty';
+  qty.textContent = '刚刚 · 等接单';
+  li.append(ico, nm, qty);
+  document.getElementById('friendOrders').prepend(li);
+  toast('已点 · ' + nm.textContent);
+}
+
+function bindDish(art){
+  const cook = art.querySelector('.cook');
+  if (!cook.disabled) cook.onclick = () => {
+    if (document.body.classList.contains('friend')) return;
+    startCook(art);
+  };
+  art.querySelector('.orderbtn').onclick = () => orderDish(art);
+}
+document.querySelectorAll('#dishList .dish').forEach(bindDish);
+
+document.querySelectorAll('#cookWho button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#cookWho button').forEach(x => x.classList.toggle('on', x === b));
+    cooking.who = b.textContent;
+  };
+});
+
+document.getElementById('cookDone').onclick = () => {
+  if (!cooking) return;
+  const note = document.getElementById('cookNote').value.trim();
+  const d = new Date();
+  const fig = document.createElement('figure');
+  fig.className = 'photo';
+  const pic = document.createElement('div');
+  pic.className = 'pic';
+  if (cooking.photo) {
+    pic.classList.add('has-img');
+    const im = document.createElement('img');
+    im.src = cooking.photo;
+    im.alt = cooking.name;
+    pic.appendChild(im);
+  } else {
+    pic.textContent = cooking.icon;
+  }
+  const cap = document.createElement('figcaption');
+  cap.className = 'cap';
+  const name = document.createElement('b');
+  name.textContent = cooking.name;
+  cap.appendChild(name);
+  cap.appendChild(document.createTextNode(`${d.getMonth() + 1}月${d.getDate()}日 · ${cooking.who}`));
+  if (note) {
+    cap.appendChild(document.createElement('br'));
+    cap.appendChild(document.createTextNode(note));
+  }
+  fig.appendChild(pic);
+  fig.appendChild(cap);
+  document.querySelector('#s-memory .photos').prepend(fig);
+
+  const count = document.querySelector('#s-memory .count');
+  const total = parseInt(count.textContent, 10) + 1;
+  count.textContent = total + ' 张';
+  document.querySelector('#s-memory .bar p').textContent = `墙上挂着 ${total} 张`;
+
+  if (typeof persistMemories === 'function') persistMemories();
+  closeSheet();
+  toast(`已记进回忆 · ${cooking.name}`);
+};
+
+/* ---------- 身份切换 ---------- */
+let role = 'owner';
+function setRole(r){
+  role = r;
+  document.body.classList.toggle('friend', r === 'friend');
+  document.querySelectorAll('#viewRole .role button').forEach(b => b.classList.toggle('on', b.dataset.role === r));
+  document.getElementById('avatarBtn').textContent = r === 'friend' ? '友' : '我';
+  go('kitchen');
+  toast(r === 'friend' ? '朋友视角 · 只能看和点单' : '已切回主人');
+}
+document.getElementById('avatarBtn').onclick = () => openView('role');
+document.querySelectorAll('#viewRole .role button').forEach(b => b.onclick = () => setRole(b.dataset.role));
+
+/* ---------- 加菜 ---------- */
+let newIcon = '🍲', newCat = '素菜';
+
+function railCats(){
+  return Array.from(rail.querySelectorAll('button[data-cat]'))
+    .map(b => b.dataset.cat)
+    .filter(c => c !== '全部');
+}
+
+function openAdd(){
+  if (document.body.classList.contains('friend')) { toast('只有主人能加菜'); return; }
+  document.getElementById('newName').value = '';
+  document.getElementById('newIng').value = '';
+  document.getElementById('newTip').value = '';
+  newPhotoData = null;
+  if (typeof setPhotoBox === 'function') setPhotoBox('newPhoto', null, '📷 拍一张 / 从相册选（不选就用表情）');
+  newIcon = '🍲';
+  const cats = railCats();
+  newCat = cats[0] || '素菜';
+  const seg = document.getElementById('newCat');
+  seg.innerHTML = '';
+  cats.forEach(c => {
+    const b = document.createElement('button');
+    b.textContent = c;
+    b.classList.toggle('on', c === newCat);
+    b.onclick = () => {
+      newCat = c;
+      seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    };
+    seg.appendChild(b);
+  });
+  document.querySelectorAll('#newIcon button').forEach((b, i) => b.classList.toggle('on', i === 0));
+  openView('add');
+}
+document.getElementById('addDish').onclick = openAdd;
+
+document.querySelectorAll('#newIcon button').forEach(b => {
+  b.onclick = () => {
+    newIcon = b.textContent;
+    document.querySelectorAll('#newIcon button').forEach(x => x.classList.toggle('on', x === b));
+  };
+});
+
+function bumpRail(cat){
+  const all = rail.querySelector('button[data-cat="全部"] .n');
+  all.textContent = (+all.textContent) + 1;
+  const catBtn = Array.from(rail.querySelectorAll('button[data-cat]')).find(b => b.dataset.cat === cat);
+  if (catBtn) {
+    const n = catBtn.querySelector('.n');
+    n.textContent = (+n.textContent) + 1;
+  }
+  const cnt = document.querySelector('#s-menu .count');
+  cnt.textContent = (parseInt(cnt.textContent, 10) + 1) + ' 道';
+}
+
+document.getElementById('addDone').onclick = () => {
+  const name = document.getElementById('newName').value.trim();
+  if (!name) { toast('先起个菜名'); return; }
+  const ing = document.getElementById('newIng').value.split(/[,，、\s]+/).filter(Boolean);
+  const have = new Set(Array.from(document.querySelectorAll('#s-fridge .list .nm')).map(x => x.textContent.trim()));
+  const miss = ing.filter(x => !have.has(x));
+
+  const art = document.createElement('article');
+  art.className = 'dish ' + (miss.length ? 'miss' : 'ready');
+  art.dataset.cat = newCat;
+  let tip = (document.getElementById('newTip').value || '').trim();
+  if (tip && !/^https?:\/\//i.test(tip)) tip = 'https://' + tip;
+  if (tip) art.dataset.tip = tip;
+
+  const thumb = document.createElement('div');
+  thumb.className = 'thumb';
+  const icoSpan = document.createElement('span');
+  icoSpan.className = 'ico-emoji';
+  icoSpan.textContent = newIcon;
+  const cam = document.createElement('button');
+  cam.className = 'thumb-cam owner-only';
+  cam.type = 'button';
+  cam.title = '给这道菜拍照／选图';
+  cam.textContent = '📷';
+  thumb.append(icoSpan, cam);
+  art.dataset.emoji = newIcon;
+
+  const info = document.createElement('div');
+  info.className = 'info';
+  const b = document.createElement('b');
+  b.textContent = name;
+  const badge = document.createElement('span');
+  badge.className = 'badge' + (miss.length ? ' miss' : '');
+  badge.textContent = miss.length ? '还差' + miss.join('、') : '食材齐了';
+  const em = document.createElement('em');
+  em.textContent = '新加的 · 还没做过';
+  info.append(b, badge, em);
+
+  const cook = document.createElement('button');
+  cook.className = 'cook';
+  cook.textContent = miss.length ? '缺料' : '做这道';
+  if (miss.length) cook.disabled = true;
+
+  const order = document.createElement('button');
+  order.className = 'cook orderbtn';
+  order.textContent = '点这道';
+
+  art.append(thumb, info, cook, order);
+  bindDish(art);
+  const list = document.getElementById('dishList');
+  list.prepend(art);
+  list.scrollTop = 0;
+  if (typeof markLinks === 'function') markLinks();
+  bumpRail(newCat);
+
+  closeSheet();
+  rail.querySelector('button[data-cat="全部"]').click();
+  if (newPhotoData && typeof setDishPhoto === 'function') setDishPhoto(name, newPhotoData);
+  toast('已加进菜单 · ' + name);
+};
+
+/* 缩放适配 */
+function fit(){
+  const s = Math.min(1, (window.innerHeight - 44)/800, (window.innerWidth - 44)/390);
+  document.querySelector('.phone').style.transform = 'scale(' + s + ')';
+}
+window.addEventListener('resize', fit);
+fit();
+</script>
+
+<script>
+/* ============================================================
+   增强：厨房名 / 邀请码身份 / 菜品详情教程 / 回忆照片
+   ============================================================ */
+const LS_NAME  = 'miao_kitchen_name_v1';
+const LS_LINKS = 'miao_dish_links_v1';
+const LS_MEM   = 'miao_memories_v1';
+
+function readJSON(k, fb){
+  try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? fb : v; }
+  catch(e){ return fb; }
+}
+function writeJSON(k, v){
+  try { localStorage.setItem(k, JSON.stringify(v)); return true; }
+  catch(e){ return false; }
+}
+function normUrl(s){
+  s = (s || '').trim();
+  if (!s) return '';
+  if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+  return s;
+}
+function hostOf(u){
+  try { return new URL(u).hostname.replace(/^www\./, ''); }
+  catch(e){ return '教程页面'; }
+}
+function todayText(){ const d = new Date(); return (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
+
+/* ---------- 1. 每对情侣自己的厨房名 ---------- */
+const shopName = document.getElementById('shopName');
+try { shopName.textContent = localStorage.getItem(LS_NAME) || '两个人的小厨房'; } catch(e) {}
+
+shopName.addEventListener('click', () => {
+  if (document.body.classList.contains('friend')) { toast('只有主人能改厨房名'); return; }
+  if (document.querySelector('.sub-edit')) return;
+  const inp = document.createElement('input');
+  inp.className = 'sub-edit';
+  inp.value = shopName.textContent.trim();
+  inp.maxLength = 16;
+  shopName.hidden = true;
+  shopName.after(inp);
+  inp.focus(); inp.select();
+  let done = false;
+  const finish = ok => {
+    if (done) return;
+    done = true;
+    const v = inp.value.trim();
+    if (ok && v) {
+      shopName.textContent = v;
+      try { localStorage.setItem(LS_NAME, v); } catch(e) {}
+      renderInvite();
+      toast('厨房名改好啦 · ' + v);
+    }
+    inp.remove();
+    shopName.hidden = false;
+  };
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'Enter') finish(true);
+    if (e.key === 'Escape') finish(false);
+  });
+  inp.addEventListener('blur', () => finish(true));
+});
+
+/* ---------- 2. 身份由发起人的邀请码决定，不能自主切换 ---------- */
+function genCode(p){
+  const s = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let o = '';
+  for (let i = 0; i < 4; i++) o += s[Math.floor(Math.random() * s.length)];
+  return 'MIAO-' + p + '-' + o;
+}
+const state = {
+  role: 'owner',
+  founder: true,
+  codes: { friend: genCode('F'), owner: genCode('O') },
+  members: [{ name: '你（发起人）', role: 'owner', via: '创建厨房' }]
+};
+
+function renderInvite(){
+  document.getElementById('codeFriend').textContent = state.codes.friend;
+  document.getElementById('codeOwner').textContent  = state.codes.owner;
+  document.getElementById('ivKitchen').textContent = shopName.textContent.trim();
+  document.getElementById('ivRole').textContent = state.role === 'friend'
+    ? '朋友（邀请码加入）'
+    : (state.founder ? '主人 · 发起人' : '主人（邀请码加入）');
+  document.getElementById('ivDesc').textContent = state.founder
+    ? '你是这个厨房的发起人。发哪个邀请码，对方就是哪个身份。'
+    : (state.role === 'friend'
+        ? '你由「朋友邀请码」加入，身份固定，不能自己切换。'
+        : '你由「主人邀请码」加入，和发起人一起管这个厨房。');
+  const wrap = document.getElementById('ivMembers');
+  wrap.innerHTML = '';
+  state.members.forEach(m => {
+    const row = document.createElement('div'); row.className = 'member';
+    const n = document.createElement('span'); n.textContent = m.name;
+    const tag = document.createElement('em');
+    tag.textContent = (m.role === 'friend' ? '朋友' : '主人') + ' · ' + m.via;
+    row.append(n, tag);
+    wrap.appendChild(row);
+  });
+}
+function applyRole(r, founder){
+  state.role = r;
+  state.founder = founder;
+  document.body.classList.toggle('friend', r === 'friend');
+  document.getElementById('avatarBtn').textContent = r === 'friend' ? '友' : '我';
+  renderInvite();
+  go('kitchen');
+}
+function fallbackCopy(txt){
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch(e) {}
+  ta.remove();
+}
+document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => {
+  const k = b.dataset.copy;
+  const code = state.codes[k];
+  const label = k === 'friend' ? '朋友邀请码' : '主人邀请码';
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(code)
+      .then(() => toast('已复制 ' + label + ' · ' + code))
+      .catch(() => { fallbackCopy(code); toast('已复制 ' + label); });
+  } else {
+    fallbackCopy(code);
+    toast('已复制 ' + label + ' · ' + code);
+  }
+});
+document.querySelectorAll('[data-regen]').forEach(b => b.onclick = () => {
+  const k = b.dataset.regen;
+  state.codes[k] = genCode(k === 'friend' ? 'F' : 'O');
+  renderInvite();
+  toast('换了一个新的' + (k === 'friend' ? '朋友' : '主人') + '邀请码');
+});
+function joinByCode(){
+  const inp = document.getElementById('joinCode');
+  const msg = document.getElementById('joinMsg');
+  const code = inp.value.trim().toUpperCase().replace(/\s+/g, '');
+  if (!code) { msg.textContent = '先填一个邀请码'; return; }
+  let via = '';
+  if (code === state.codes.friend) via = 'friend';
+  else if (code === state.codes.owner) via = 'owner';
+  else { msg.textContent = '这个码不对，找发起人要一个吧'; toast('邀请码无效'); return; }
+  const n = state.members.filter(m => m.joined).length + 1;
+  state.members.push({
+    name: '加入的人 ' + n,
+    role: via,
+    via: (via === 'friend' ? '朋友' : '主人') + '邀请码',
+    joined: true
+  });
+  inp.value = ''; msg.textContent = '';
+  applyRole(via, false);
+  toast(via === 'friend' ? '已用朋友邀请码加入 · 只能看和点单' : '已用主人邀请码加入 · 一起管厨房');
+}
+document.getElementById('joinBtn').onclick = joinByCode;
+document.getElementById('joinCode').addEventListener('keydown', e => { if (e.key === 'Enter') joinByCode(); });
+document.getElementById('demoReset').onclick = () => {
+  state.codes = { friend: genCode('F'), owner: genCode('O') };
+  state.members = [{ name: '你（发起人）', role: 'owner', via: '创建厨房' }];
+  applyRole('owner', true);
+  toast('演示已重置 · 回到发起人视角');
+};
+
+/* ---------- 3. 菜品详情页 + 外部做菜教程链接 ---------- */
+views.memory = document.getElementById('viewMemory');
+const links = readJSON(LS_LINKS, {});
+let currentDish = null;
+
+function dishNameOf(art){ return art.querySelector('.info b').textContent.trim(); }
+function linkFor(name){
+  if (Object.prototype.hasOwnProperty.call(links, name)) return links[name] || '';
+  const art = Array.from(document.querySelectorAll('#dishList .dish')).find(d => dishNameOf(d) === name);
+  return art ? (art.dataset.tip || '') : '';
+}
+function setLink(name, url){
+  links[name] = url;
+  if (!writeJSON(LS_LINKS, links)) toast('本地存不下，链接仅本次有效');
+  markLinks();
+  renderTutorial(name);
+}
+function markLinks(){
+  document.querySelectorAll('#dishList .dish').forEach(art => {
+    const info = art.querySelector('.info');
+    const badge = info.querySelector('.badge');
+    let flag = info.querySelector('.linkflag');
+    if (linkFor(dishNameOf(art))) {
+      if (!flag) {
+        flag = document.createElement('span');
+        flag.className = 'linkflag';
+        flag.textContent = '🔗 有教程';
+        if (badge) badge.after(flag); else info.appendChild(flag);
+      }
+    } else if (flag) {
+      flag.remove();
+    }
+  });
+}
+function renderTutorial(name){
+  name = name || (currentDish ? dishNameOf(currentDish) : '');
+  const url = linkFor(name);
+  const box = document.getElementById('dtLinkBox');
+  box.innerHTML = '';
+  if (url) {
+    const a = document.createElement('a');
+    a.className = 'dlink';
+    a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.textContent = '▶ 打开做菜教程 · ' + hostOf(url);
+    const small = document.createElement('div');
+    small.className = 'dtip'; small.textContent = url;
+    box.append(a, small);
+  } else {
+    const p = document.createElement('div');
+    p.className = 'empty'; p.style.padding = '14px 0';
+    p.textContent = '这道菜还没放教程链接';
+    box.appendChild(p);
+  }
+  const pres = document.getElementById('dtPresets');
+  pres.innerHTML = '';
+  [['下厨房', 'https://www.xiachufang.com/search/?keyword='],
+   ['B站',    'https://search.bilibili.com/all?keyword='],
+   ['豆果',   'https://www.douguo.com/search?keyword='],
+   ['小红书', 'https://www.xiaohongshu.com/search_result?keyword=']].forEach(pair => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = pair[0] + '搜「' + name + '」';
+    b.onclick = () => {
+      document.getElementById('dtUrl').value = pair[1] + encodeURIComponent(name);
+      toast('已生成搜索链接，点「保存」存进菜单');
+    };
+    pres.appendChild(b);
+  });
+}
+function openDetail(art){
+  currentDish = art;
+  const name = dishNameOf(art);
+  const badge = art.querySelector('.badge');
+  document.getElementById('dtName').textContent  = name;
+  document.getElementById('dtName2').textContent = name;
+  renderDetailHero(art);
+  document.getElementById('dtCat').textContent  = art.dataset.cat || '未分类';
+  document.getElementById('dtCat2').textContent = art.dataset.cat || '未分类';
+  document.getElementById('dtIng').textContent = (art.dataset.ing || '')
+    .split(/[、,，\s]+/).filter(Boolean).join(' · ') || '还没写食材';
+  document.getElementById('dtTimes').textContent = art.querySelector('em')
+    ? art.querySelector('em').textContent : '新加的菜';
+  const bd = document.getElementById('dtBadge');
+  bd.className = 'badge' + (badge && badge.classList.contains('miss') ? ' miss' : '');
+  bd.textContent = badge ? badge.textContent : '';
+  const cook = document.getElementById('dtCook');
+  cook.disabled = !!art.querySelector('.cook').disabled;
+  cook.textContent = cook.disabled ? '缺料' : '做这道';
+  document.getElementById('dtUrl').value = linkFor(name);
+  renderTutorial(name);
+  go('detail');
+}
+document.getElementById('dishList').addEventListener('click', e => {
+  const art = e.target.closest('.dish');
+  if (!art || e.target.closest('button')) return;
+  openDetail(art);
+});
+document.getElementById('dtSave').onclick = () => {
+  if (!currentDish) return;
+  const url = normUrl(document.getElementById('dtUrl').value);
+  if (url && !/^https?:\/\/[^/\s]+\.[^/\s]+/i.test(url)) { toast('链接看起来不太对'); return; }
+  setLink(dishNameOf(currentDish), url);
+  toast(url ? '教程链接已存进这道菜' : '已清空教程链接');
+};
+document.getElementById('dtClear').onclick = () => {
+  if (!currentDish) return;
+  document.getElementById('dtUrl').value = '';
+  setLink(dishNameOf(currentDish), '');
+  toast('已清除教程链接');
+};
+document.getElementById('dtCook').onclick = () => {
+  if (currentDish && !document.body.classList.contains('friend')) startCook(currentDish);
+};
+document.getElementById('dtOrder').onclick = () => {
+  if (currentDish) orderDish(currentDish);
+};
+
+/* ---------- 4. 回忆：真实图片 / 大图预览 / 删除 ---------- */
+function fileToImage(file, cb){
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const max = 760;
+        const scale = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        cb(c.toDataURL('image/jpeg', 0.76));
+      } catch(e) { cb(reader.result); }
+    };
+    img.onerror = () => cb(reader.result);
+    img.src = reader.result;
+  };
+  reader.onerror = () => toast('这张图读不出来，换一张试试');
+  reader.readAsDataURL(file);
+}
+function setPhotoBox(boxId, url, placeholder){
+  const box = document.getElementById(boxId);
+  box.innerHTML = '';
+  if (url) {
+    box.classList.add('has-img');
+    const im = document.createElement('img'); im.src = url;
+    box.appendChild(im);
+  } else {
+    box.classList.remove('has-img');
+    box.textContent = placeholder;
+  }
+}
+document.getElementById('cookFile').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  fileToImage(f, url => {
+    if (cooking) cooking.photo = url;
+    setPhotoBox('cookPhoto', url, '📷 点这里选出锅照（可留空用表情）');
+  });
+  e.target.value = '';
+});
+let memPhotoData = null, memWho = '我做的';
+document.getElementById('memFile').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  fileToImage(f, url => {
+    memPhotoData = url;
+    setPhotoBox('memPhoto', url, '📷 点这里选一张照片');
+  });
+  e.target.value = '';
+});
+document.querySelectorAll('#memWho button').forEach(b => b.onclick = () => {
+  memWho = b.textContent;
+  document.querySelectorAll('#memWho button').forEach(x => x.classList.toggle('on', x === b));
+});
+function cardData(fig){
+  const pic = fig.querySelector('.pic');
+  const cap = fig.querySelector('.cap');
+  const b = cap.querySelector('b');
+  const name = b ? b.textContent.trim() : '一顿饭';
+  const im = pic.querySelector('img');
+  return {
+    icon: im ? '🍲' : pic.textContent.trim(),
+    name: name,
+    line: cap.textContent.slice(name.length).trim(),
+    img: im ? im.src : ''
+  };
+}
+function buildPhoto(d, prepend){
+  const fig = document.createElement('figure');
+  fig.className = 'photo';
+  const pic = document.createElement('div');
+  pic.className = 'pic' + (d.img ? ' has-img' : '');
+  if (d.img) {
+    const im = document.createElement('img');
+    im.src = d.img; im.alt = d.name || '回忆';
+    pic.appendChild(im);
+  } else {
+    pic.textContent = d.icon || '🍲';
+  }
+  const cap = document.createElement('figcaption');
+  cap.className = 'cap';
+  const b = document.createElement('b');
+  b.textContent = d.name || '一顿饭';
+  cap.appendChild(b);
+  cap.appendChild(document.createTextNode(d.line || ''));
+  fig.append(pic, cap);
+  fig._data = d;
+  const grid = document.querySelector('#s-memory .photos');
+  if (prepend) grid.prepend(fig); else grid.appendChild(fig);
+  updateMemCount();
+  return fig;
+}
+function updateMemCount(){
+  const n = document.querySelectorAll('#s-memory .photos .photo').length;
+  document.querySelector('#s-memory .count').textContent = n + ' 张';
+  document.querySelector('#s-memory .bar p').textContent = '墙上挂着 ' + n + ' 张';
+}
+let memWarned = false;
+function persistMemories(){
+  const arr = Array.from(document.querySelectorAll('#s-memory .photos .photo'))
+    .slice(0, 12).map(cardData);
+  if (!writeJSON(LS_MEM, arr) && !memWarned) {
+    memWarned = true;
+    toast('图片太多存不下，只在本次打开期间保留');
+  }
+}
+function loadMemories(){
+  const arr = readJSON(LS_MEM, []);
+  if (!Array.isArray(arr) || !arr.length) return;
+  document.querySelector('#s-memory .photos').innerHTML = '';
+  arr.forEach(d => buildPhoto(d, false));
+}
+function hideLightbox(){ document.getElementById('lightbox').hidden = true; }
+const lightbox = document.getElementById('lightbox');
+document.querySelector('#s-memory .photos').addEventListener('click', e => {
+  const fig = e.target.closest('.photo');
+  if (!fig) return;
+  const d = cardData(fig);
+  const pic = document.getElementById('lbPic');
+  pic.innerHTML = '';
+  pic.style.fontSize = '';
+  if (d.img) {
+    const im = document.createElement('img'); im.src = d.img; im.alt = d.name;
+    pic.appendChild(im);
+  } else {
+    pic.textContent = d.icon || '🍲';
+    pic.style.fontSize = '64px';
+  }
+  document.getElementById('lbCap').textContent = d.name + (d.line ? ' · ' + d.line : '');
+  lightbox._fig = fig;
+  lightbox.hidden = false;
+});
+document.getElementById('lbClose').onclick = hideLightbox;
+lightbox.addEventListener('click', e => { if (e.target === lightbox) hideLightbox(); });
+document.getElementById('lbDel').onclick = () => {
+  if (document.body.classList.contains('friend')) { toast('只有主人能删回忆'); return; }
+  if (lightbox._fig) lightbox._fig.remove();
+  updateMemCount();
+  persistMemories();
+  hideLightbox();
+  toast('已删掉这张回忆');
+};
+document.getElementById('addMemory').onclick = () => {
+  if (document.body.classList.contains('friend')) { toast('只有主人能加回忆'); return; }
+  memPhotoData = null; memWho = '我做的';
+  document.getElementById('memName').value = '';
+  document.getElementById('memNote').value = '';
+  setPhotoBox('memPhoto', null, '📷 点这里选一张照片');
+  document.querySelectorAll('#memWho button').forEach((b, i) => b.classList.toggle('on', i === 0));
+  openView('memory');
+};
+document.getElementById('memDone').onclick = () => {
+  const name = document.getElementById('memName').value.trim() || '一顿饭';
+  const note = document.getElementById('memNote').value.trim();
+  const line = [todayText(), memWho, note].filter(Boolean).join(' · ');
+  buildPhoto({ icon: '🍲', name: name, line: line, img: memPhotoData }, true);
+  persistMemories();
+  closeSheet();
+  toast('贴进回忆墙啦 · ' + name);
+};
+
+/* ---------- 初始化 ---------- */
+renderInvite();
+markLinks();
+loadMemories();
+updateMemCount();
+
+/* ============================================================
+   A. 地毯上那只猫：走来走去 / 摇尾巴 / 眨眼 / 点一下跳一下
+   ============================================================ */
+(function(){
+  const mover  = document.getElementById('catMover');
+  const tail   = document.getElementById('catTail');
+  const body   = document.getElementById('catBody');
+  const legL   = document.getElementById('catLegL');
+  const legR   = document.getElementById('catLegR');
+  const eyeL   = document.getElementById('catEyeL');
+  const eyeR   = document.getElementById('catEyeR');
+  const shadow = document.getElementById('catShadow');
+  const hot    = document.getElementById('hotCat');
+  if (!mover || !tail || !body) return;
+
+  const MIN = 92, MAX = 298, BASE_Y = 652;
+  let x = 196, dir = 1, mode = 'walk', until = 0, t = 0, last = 0, jump = 0;
+
+  function frame(ts){
+    const dt = last ? Math.min(2.5, (ts - last) / 16.67) : 1;
+    last = ts; t += dt;
+
+    let bob = 0, sway = 0, leg = 0, moving = false;
+    if (mode === 'walk'){
+      moving = true;
+      x += dir * 0.75 * dt;
+      if (x >= MAX){ x = MAX; dir = -1; mode = 'idle'; until = t + 90 + Math.random() * 110; }
+      else if (x <= MIN){ x = MIN; dir = 1; mode = 'idle'; until = t + 90 + Math.random() * 110; }
+      else if (Math.random() < 0.0025 * dt){ mode = 'idle'; until = t + 60 + Math.random() * 90; }
+      bob  = Math.sin(t * 0.24) * 1.7;
+      sway = Math.sin(t * 0.12) * 2.4;
+      leg  = Math.sin(t * 0.24) * 14;
+    } else {
+      bob  = Math.sin(t * 0.06) * 0.9;
+      sway = Math.sin(t * 0.035) * 1.3;
+      if (t > until){ mode = 'walk'; if (Math.random() < 0.45) dir *= -1; }
+    }
+    if (jump > 0) jump = Math.max(0, jump - 0.032 * dt);
+    const jh = jump > 0 ? Math.sin(jump * Math.PI) * 11 : 0;
+    const cy = BASE_Y + bob - jh;
+
+    mover.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + cy.toFixed(1) + ')');
+    tail.setAttribute('transform', 'rotate(' +
+      (Math.sin(t * (moving ? 0.13 : 0.075)) * (moving ? 14 : 9)).toFixed(1) + ' 19 47)');
+    body.setAttribute('transform', 'rotate(' + sway.toFixed(1) + ' 0 20)');
+    legL.setAttribute('transform', 'rotate(' + leg.toFixed(1) + ' -13 54)');
+    legR.setAttribute('transform', 'rotate(' + (-leg).toFixed(1) + ' 13 54)');
+    const blink = (t % 240) > 178 && (t % 240) < 185 ? 0.12 : 1;
+    eyeL.setAttribute('transform', 'translate(-11,-10) scale(1 ' + blink + ')');
+    eyeR.setAttribute('transform', 'translate(11,-10) scale(1 ' + blink + ')');
+    shadow.setAttribute('rx', (33 - jh * 0.35).toFixed(1));
+
+    if (hot){
+      hot.style.left = (x - 36) + 'px';
+      hot.style.top  = (cy - 48) + 'px';
+      hot.style.height = '118px';
+    }
+    if (!window.__catManual) requestAnimationFrame(frame);
+  }
+  window.__catTick = frame;   /* 便于回归测试手动推进帧 */
+  requestAnimationFrame(frame);
+  if (hot) hot.addEventListener('click', () => { jump = 1; });
+})();
+
+/* ============================================================
+   B. 每道菜都能拍照 / 上传图片
+   ============================================================ */
+const LS_PHOTOS = 'miao_dish_photos_v1';
+const photos = readJSON(LS_PHOTOS, {});
+function photoFor(name){ return photos[name] || ''; }
+
+function renderDishThumb(art, url){
+  const t = art.querySelector('.thumb');
+  if (!t) return;
+  const cam = t.querySelector('.thumb-cam');
+  const sp  = t.querySelector('.ico-emoji');
+  if (sp && !art.dataset.emoji) art.dataset.emoji = sp.textContent.trim();
+  t.innerHTML = '';
+  if (url){
+    const im = document.createElement('img');
+    im.src = url; im.alt = '';
+    t.appendChild(im);
+    t.classList.add('has-img');
+  } else {
+    const em = document.createElement('span');
+    em.className = 'ico-emoji';
+    em.textContent = art.dataset.emoji || '🍲';
+    t.appendChild(em);
+    t.classList.remove('has-img');
+  }
+  if (cam) t.appendChild(cam);
+}
+function renderDetailHero(art){
+  const big = document.getElementById('dtIcon');
+  const name = dishNameOf(art);
+  const url = photoFor(name);
+  big.innerHTML = '';
+  if (url){
+    const im = document.createElement('img');
+    im.src = url; im.alt = name;
+    big.appendChild(im);
+    big.classList.add('has-img');
+  } else {
+    big.textContent = dishIcon(art);
+    big.classList.remove('has-img');
+  }
+}
+function setDishPhoto(name, url){
+  if (url) photos[name] = url; else delete photos[name];
+  if (!writeJSON(LS_PHOTOS, photos)) toast('本地存不下，图片仅本次有效');
+  document.querySelectorAll('#dishList .dish').forEach(a => {
+    if (dishNameOf(a) === name) renderDishThumb(a, url);
+  });
+  if (currentDish && dishNameOf(currentDish) === name) renderDetailHero(currentDish);
+}
+function loadPhotos(){
+  document.querySelectorAll('#dishList .dish').forEach(a => {
+    const sp = a.querySelector('.thumb .ico-emoji');
+    if (sp) a.dataset.emoji = sp.textContent.trim();
+    const url = photoFor(dishNameOf(a));
+    if (url) renderDishThumb(a, url);
+  });
+}
+let photoTarget = null;
+function pickDishPhoto(name){
+  if (document.body.classList.contains('friend')){ toast('只有主人能给菜换照片'); return; }
+  photoTarget = name;
+  document.getElementById('dishPhotoFile').click();
+}
+document.getElementById('dishPhotoFile').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!f || !photoTarget) return;
+  const name = photoTarget; photoTarget = null;
+  fileToImage(f, url => {
+    setDishPhoto(name, url);
+    toast('照片已存进「' + name + '」');
+  });
+});
+document.getElementById('dishList').addEventListener('click', e => {
+  const cam = e.target.closest('.thumb-cam');
+  if (!cam) return;
+  e.stopPropagation();
+  const art = cam.closest('.dish');
+  if (art) pickDishPhoto(dishNameOf(art));
+});
+document.getElementById('dtPhotoBtn').onclick = () => {
+  if (currentDish) pickDishPhoto(dishNameOf(currentDish));
+};
+document.getElementById('dtPhotoClear').onclick = () => {
+  if (!currentDish) return;
+  setDishPhoto(dishNameOf(currentDish), '');
+  toast('已恢复成表情图标');
+};
+document.getElementById('newPhotoFile').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  fileToImage(f, url => {
+    newPhotoData = url;
+    setPhotoBox('newPhoto', url, '📷 拍一张 / 从相册选（不选就用表情）');
+  });
+});
+loadPhotos();
+
+/* ============================================================
+   C. 冰箱：拍小票 / 手动添加（这两个按钮以前没绑事件，所以点不动）
+   ============================================================ */
+views.ing = document.getElementById('viewIng');
+views.receipt = document.getElementById('viewReceipt');
+
+const ING_CATS = ['蔬菜', '肉蛋', '调料', '其他'];
+const ING_ICON = { '蔬菜':'🥬', '肉蛋':'🥚', '调料':'🫙', '其他':'🧺' };
+let ingCat = ING_CATS[0];
+let recItems = [];
+
+function updateFridge(){
+  const n = document.querySelectorAll('#s-fridge .list li').length;
+  document.querySelector('#s-fridge .count').textContent = n;
+  document.querySelector('#s-fridge .bar p').textContent = '家里还有 ' + n + ' 样';
+  document.querySelectorAll('#s-fridge .cat').forEach(c => {
+    const u = c.nextElementSibling, i = c.querySelector('i');
+    if (u && u.classList.contains('list') && i) i.textContent = u.children.length;
+  });
+}
+function fridgeGroup(cat){
+  let ul = null;
+  document.querySelectorAll('#s-fridge .cat').forEach(c => {
+    const label = (c.childNodes[0] || {}).textContent || '';
+    if (label.trim() === cat && c.nextElementSibling && c.nextElementSibling.classList.contains('list'))
+      ul = c.nextElementSibling;
+  });
+  if (ul) return ul;
+  const scroll = document.querySelector('#s-fridge .scroll');
+  const c = document.createElement('div'); c.className = 'cat';
+  c.appendChild(document.createTextNode(cat + ' '));
+  const i = document.createElement('i'); i.textContent = '0'; c.appendChild(i);
+  const u = document.createElement('ul'); u.className = 'list';
+  scroll.append(c, u);
+  return u;
+}
+function addIngredient(name, qty, cat){
+  const ul = fridgeGroup(cat);
+  const li = document.createElement('li');
+  const ico = document.createElement('span'); ico.className = 'ico'; ico.textContent = ING_ICON[cat] || '🧺';
+  const nm  = document.createElement('span'); nm.className = 'nm';  nm.textContent = name;
+  const q   = document.createElement('span'); q.className = 'qty'; q.textContent = qty || '1 份';
+  li.append(ico, nm, q);
+  ul.appendChild(li);
+  updateFridge();
+}
+function guardFridge(){
+  if (document.body.classList.contains('friend')){ toast('只有主人能改冰箱'); return false; }
+  return true;
+}
+
+function openIng(){
+  if (!guardFridge()) return;
+  document.getElementById('ingName').value = '';
+  document.getElementById('ingQty').value  = '';
+  ingCat = ING_CATS[0];
+  const seg = document.getElementById('ingCat'); seg.innerHTML = '';
+  ING_CATS.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = c;
+    b.classList.toggle('on', c === ingCat);
+    b.onclick = () => {
+      ingCat = c;
+      seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    };
+    seg.appendChild(b);
+  });
+  openView('ing');
+}
+document.getElementById('addIngredient').onclick = openIng;
+document.getElementById('ingDone').onclick = () => {
+  const name = document.getElementById('ingName').value.trim();
+  if (!name){ toast('先写个食材名'); return; }
+  const qty = document.getElementById('ingQty').value.trim() || '1 份';
+  addIngredient(name, qty, ingCat);
+  closeSheet();
+  toast('已放进冰箱 · ' + name);
+};
+document.getElementById('ingName').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('ingDone').click();
+});
+
+const REC_SAMPLE = [
+  { name:'番茄', qty:'4 个',  cat:'蔬菜' },
+  { name:'鸡蛋', qty:'10 个', cat:'肉蛋' },
+  { name:'牛腩', qty:'1 盒',  cat:'肉蛋' },
+  { name:'小葱', qty:'1 把',  cat:'蔬菜' },
+  { name:'生抽', qty:'1 瓶',  cat:'调料' }
+];
+function recGuess(name){
+  if (/番茄|青菜|葱|菜|菇|瓜|萝卜|土豆|笋/.test(name)) return '蔬菜';
+  if (/蛋|肉|牛|鸡|鱼|虾|奶|排/.test(name)) return '肉蛋';
+  if (/油|盐|糖|酱|醋|生抽|老抽|料|粉|淀/.test(name)) return '调料';
+  return '其他';
+}
+function renderRec(){
+  const box = document.getElementById('recChips');
+  box.innerHTML = '';
+  recItems.forEach(it => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (it.on ? ' on' : '');
+    b.textContent = it.name + ' · ' + it.qty + (it.on ? ' ✓' : '');
+    b.onclick = () => { it.on = !it.on; renderRec(); };
+    box.appendChild(b);
+  });
+  document.getElementById('recEmpty').textContent = recItems.length
+    ? '共 ' + recItems.length + ' 样，勾好再确认；没认出来的可以在下面补。'
+    : '先拍一张小票，会认出买的东西；也可以自己在下面加。';
+}
+function openReceipt(){
+  if (!guardFridge()) return;
+  recItems = [];
+  setPhotoBox('recPhoto', null, '📷 点这里拍照 / 选小票');
+  document.getElementById('recCustom').value = '';
+  renderRec();
+  openView('receipt');
+}
+document.getElementById('scanReceipt').onclick = openReceipt;
+document.getElementById('recFile').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  fileToImage(f, url => {
+    setPhotoBox('recPhoto', url, '📷 点这里拍照 / 选小票');
+    recItems = REC_SAMPLE.map(x => Object.assign({}, x, { on:true }));
+    renderRec();
+    toast('认出 ' + recItems.length + ' 样，勾一下再确认');
+  });
+});
+document.getElementById('recAdd').onclick = () => {
+  const inp = document.getElementById('recCustom');
+  const v = inp.value.trim();
+  if (!v){ toast('先写个名字'); return; }
+  recItems.push({ name:v, qty:'1 份', cat:recGuess(v), on:true });
+  inp.value = ''; renderRec();
+  toast('加进来了 · ' + v);
+};
+document.getElementById('recCustom').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('recAdd').click();
+});
+document.getElementById('recDone').onclick = () => {
+  const picked = recItems.filter(x => x.on);
+  if (!picked.length){ toast('还没勾选要加的东西'); return; }
+  picked.forEach(x => addIngredient(x.name, x.qty, x.cat));
+  closeSheet();
+  toast('已加入冰箱 · ' + picked.length + ' 样');
+};
+renderRec();
+</script>
+</body>
+</html>

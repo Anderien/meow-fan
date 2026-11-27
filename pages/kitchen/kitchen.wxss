@@ -1,0 +1,295 @@
+/* 厨房页：390x800 固定画布 + scale 适配（原型同款方案） */
+.stage {
+  height: 100vh; overflow: hidden;
+  position: relative;
+  display: flex; align-items: flex-start; justify-content: center;
+  background: #F6E7CE;
+}
+/* 覆盖式缩放：画布永远铺满屏幕（多出部分裁掉），四周不可能露边 */
+.canvas {
+  position: relative; width: 390px; height: 800px; flex: none;
+  transform-origin: top center; z-index: 1;
+}
+.scene { position: absolute; left: 0; top: 0; width: 390px; height: 800px; }
+
+/* ---------- 顶部 ---------- */
+.khead {
+  position: absolute; top: 0; left: 14px; right: 14px;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  pointer-events: none;
+}
+.khead-title {
+  pointer-events: auto;
+  font-size: 18px; letter-spacing: 2px; color: var(--ink); font-weight: 600;
+  text-shadow: 0 1px 0 rgba(255, 253, 246, .8);
+  padding: 4px 6px;
+}
+.avatar {
+  pointer-events: auto;
+  width: 38px; height: 38px; margin: 0; padding: 0;
+  border: 2px solid var(--stroke); border-radius: 50%;
+  background: #FBE3DA; color: var(--ink); font-weight: 700; font-size: 13px;
+  line-height: 34px; text-align: center;
+  box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
+}
+.avatar::after { border: none; }
+
+/* ---------- 家具小动效：20s 一轮轮流登场，上台才播循环 ---------- */
+.fx { position: absolute; z-index: 1; pointer-events: none; }
+/* 锅：蒸汽上浮 + 气泡 */
+.fx-pot { left: 248px; top: 292px; width: 70px; height: 46px; }
+.steam {
+  position: absolute; bottom: 14px; width: 13px; height: 16px;
+  border-radius: 7px; background: rgba(255, 255, 255, .8);
+  filter: blur(3px); opacity: 0;
+  animation: fx-steam 1.7s ease-out infinite;
+}
+.steam.s1 { left: 16px; }
+.steam.s2 { left: 36px; animation-delay: .85s; }
+@keyframes fx-steam {
+  0% { transform: translateY(8px) scale(.55); opacity: 0; }
+  35% { opacity: .85; }
+  100% { transform: translateY(-24px) scale(1.3); opacity: 0; }
+}
+.bub {
+  position: absolute; bottom: 8px; width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(255, 253, 246, .95); opacity: 0;
+  animation: fx-bub 1.1s ease-out infinite;
+}
+.bub.b1 { left: 20px; }
+.bub.b2 { left: 28px; animation-delay: .38s; }
+.bub.b3 { left: 36px; animation-delay: .76s; }
+@keyframes fx-bub {
+  0% { transform: translateY(0) scale(.5); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: translateY(-12px) scale(1); opacity: 0; }
+}
+/* 电话：音符飘起 + 铃声弧线扩散 */
+.fx-phone { left: 140px; top: 402px; width: 80px; height: 60px; }
+.ring-note {
+  position: absolute; left: 52px; top: 2px; font-size: 13px; color: #C9554E;
+  animation: fx-float 1.8s ease-out infinite;
+}
+.ring-arc {
+  position: absolute; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid rgba(201, 85, 78, .55);
+  border-left-color: transparent; border-bottom-color: transparent;
+  opacity: 0; animation: fx-arc 1.4s ease-out infinite;
+}
+.ring-arc.a1 { left: 58px; top: 10px; }
+.ring-arc.a2 { left: 64px; top: 4px; animation-delay: .35s; }
+@keyframes fx-float {
+  0% { transform: translateY(6px); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(-16px); opacity: 0; }
+}
+@keyframes fx-arc {
+  0% { transform: scale(.5); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+/* 相框：爱心飘出 */
+.fx-frame { left: 36px; top: 142px; width: 70px; height: 30px; }
+.lv {
+  position: absolute; left: 28px; top: 8px; font-size: 13px; color: #E89086;
+  animation: fx-float 2s ease-out infinite;
+}
+/* 挂历：页眉上的红心双闪 */
+.fx-cal { left: 155px; top: 322px; width: 55px; height: 55px; }
+.calheart {
+  position: absolute; left: 28px; top: 2px; font-size: 13px; color: #E05A55;
+  animation: fx-blink 1.3s ease-in-out infinite;
+}
+@keyframes fx-blink {
+  0%, 45%, 100% { opacity: 0; }
+  15% { opacity: 1; }
+  30% { opacity: .3; }
+  55% { opacity: 1; }
+  75% { opacity: .2; }
+}
+/* 冰箱：一道光带扫过，擦亮门把手 */
+.fx-fridge {
+  left: 14px; top: 289px; width: 122px; height: 328px;
+  overflow: hidden;
+}
+.shine {
+  position: absolute; left: -50px; top: -30px; width: 30px; height: 420px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .55) 50%, rgba(255, 255, 255, 0) 100%);
+  opacity: 0;
+  animation: fx-shine 2s ease-in-out infinite;
+}
+@keyframes fx-shine {
+  0% { transform: translate(0, 0) rotate(16deg); opacity: 0; }
+  10% { opacity: 1; }
+  38% { transform: translate(200px, 12px) rotate(16deg); opacity: 1; }
+  46%, 100% { transform: translate(200px, 12px) rotate(16deg); opacity: 0; }
+}
+
+/* ---------- 热点（呼吸圈） ---------- */
+.hot {
+  position: absolute; margin: 0; padding: 0;
+  background: transparent; border: none; border-radius: 16px; z-index: 3;
+}
+.hot::after {
+  content: ""; position: absolute; left: -2px; top: -2px; right: -2px; bottom: -2px;
+  border-radius: 18px; animation: pulse 2.8s infinite;
+}
+/* 门动画播放期间，冰箱热点的无限 pulse 停掉，别和 3D 动画抢渲染层 */
+.hot.still::after { animation: none; }
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(243, 185, 174, .55); }
+  70% { box-shadow: 0 0 0 12px rgba(243, 185, 174, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(243, 185, 174, 0); }
+}
+.hot::after { border: none; }
+
+/* ---------- 猫（注意：不能叫 .cat，会撞掉弹层小标题的样式） ---------- */
+.kitty {
+  position: absolute; width: 124px; height: 145px;
+  transform-origin: center 80%;
+  z-index: 2; pointer-events: none;
+}
+
+/* 换猫花色（弹层里的 24 只小图） */
+.skins { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 6px 0 12px; }
+.skin {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  background: var(--card); border: 2px solid var(--stroke); border-radius: 12px; padding: 2px;
+}
+.skin.on { border-color: #E8A49A; box-shadow: 0 0 0 2px rgba(232, 164, 154, .3); }
+.skin-img { width: 100%; height: 44px; }
+
+/* ---------- 冰箱开门动画 ---------- */
+.fdoor-mask {
+  position: absolute; left: 10px; top: 260px; width: 122px; height: 298px; z-index: 2;
+}
+.finner {
+  position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+  background: #E6EFF4; border: 2px solid var(--stroke); border-radius: 18px;
+  box-sizing: border-box; opacity: 0; transform: scale(.97);
+  overflow: hidden;
+}
+/* 你的参考图裁出的内胆，直接铺满 */
+.finner-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.fglow {
+  position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+  border-radius: 16px; opacity: 0;
+  background: radial-gradient(ellipse at 50% 28%, rgba(255, 251, 235, .55), rgba(255, 251, 235, 0) 72%);
+}
+
+/* 门：预压 3° → 甩开过头 -82° → 回弹落位 -72°（perspective 内联，避免外层再叠 3D 上下文） */
+@keyframes doorOpen {
+  0% { transform: perspective(700px) rotateY(0deg); }
+  14% { transform: perspective(700px) rotateY(3.5deg); }
+  66% { transform: perspective(700px) rotateY(-84deg); }
+  84% { transform: perspective(700px) rotateY(-66deg); }
+  100% { transform: perspective(700px) rotateY(-72deg); }
+}
+.fdoor {
+  position: absolute; left: 0; top: 0; width: 122px; height: 298px;
+  transform-origin: left center;
+}
+.fdoor-mask.open .fdoor {
+  animation: doorOpen .78s cubic-bezier(.22, .75, .3, 1) forwards;
+}
+
+/* 内胆：门开一半时灯光才亮起来，带轻微放大 */
+@keyframes innerIn {
+  from { opacity: 0; transform: scale(.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+.fdoor-mask.open .finner { animation: innerIn .45s .28s ease-out forwards; }
+
+/* 灯光渐亮 */
+@keyframes glowIn { to { opacity: 1; } }
+.fdoor-mask.open .fglow { animation: glowIn .55s .42s ease-out forwards; }
+
+/* ---------- 成员弹层里的部件（作用域限本页尺寸，非 rpx） ---------- */
+/* 全弹层只用两档字色：正文 var(--ink-2)，重点 var(--ink) */
+/* 顶部身份卡：厨房名做主角，身份是右侧小徽章 */
+.idcard { display: flex; justify-content: space-between; align-items: center; margin: 2px 0 4px; }
+.id-name { font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: 1px; }
+.id-badge {
+  flex: none; font-size: 11px; line-height: 1.5;
+  color: #8A4F45; background: var(--pink); border-radius: 999px; padding: 3px 12px;
+}
+.code {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  background: #FBF3E4; border: 2px dashed var(--stroke); border-radius: 12px;
+  padding: 9px 12px; margin-bottom: 8px; font-size: 11.5px; color: var(--ink-2);
+}
+.code .cl { flex: 1; min-width: 0; }
+.code .cl b { display: block; font-size: 11.5px; letter-spacing: 0; color: var(--ink); font-weight: 600; }
+.code .cl small { display: block; font-size: 10px; color: var(--ink-2); margin-top: 2px; }
+.code .cv { flex: none; font-family: monospace; letter-spacing: 1px; color: var(--ink); font-size: 12px; }
+.code .acts { display: flex; gap: 6px; flex: none; }
+.code .acts button {
+  margin: 0; padding: 2px 3px; border: none; background: none;
+  color: var(--sage-d); font-size: 11.5px; line-height: 1.4;
+}
+.code .acts button::after { border: none; }
+.joinrow { display: flex; gap: 8px; margin-top: 10px; }
+.join-input {
+  flex: 1; min-width: 0; border: 2px solid var(--stroke); border-radius: 12px;
+  background: var(--card); padding: 9px 12px; font-size: 12px; color: var(--ink);
+  box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
+}
+.join-btn {
+  flex: none; margin: 0; padding: 0 16px; border-radius: 12px;
+  border: 2px solid var(--sage-d); background: var(--sage);
+  color: #3E5B4A; font-size: 12.5px; line-height: 32px;
+  box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
+}
+.join-btn::after { border: none; }
+.join-input.amt { flex: none; width: 104px; }
+.dtip { margin-top: 10px; font-size: 10.5px; color: var(--ink-2); line-height: 1.6; }
+.members { display: flex; flex-direction: column; gap: 6px; }
+.member {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  background: var(--card); border: 2px solid var(--line-2); border-radius: 10px;
+  padding: 7px 10px; font-size: 12px; color: var(--ink);
+  box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
+}
+.member em { font-style: normal; font-size: 10.5px; color: var(--ink-2); white-space: nowrap; }
+.reset-demo {
+  width: 100%; margin-top: 12px; border: none; background: none;
+  color: var(--ink-2); font-size: 11px; text-decoration: underline;
+  line-height: 1.8; padding: 5px 0;
+}
+.reset-demo::after { border: none; }
+
+/* ---------- 记账：日历 + 小票 ---------- */
+.cal {
+  background: #FBF3E4; border: 2px dashed var(--stroke); border-radius: 12px;
+  padding: 10px 12px; margin-bottom: 10px;
+}
+.cal-head { display: flex; justify-content: space-between; align-items: center; }
+.cal-title { font-size: 13px; color: var(--ink); font-weight: 600; }
+.cal-nav { font-size: 16px; color: var(--ink-2); padding: 0 8px; line-height: 1.2; }
+.cal-week, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+.cal-week { margin-top: 8px; font-size: 10px; color: var(--ink-2); text-align: center; }
+.cal-grid { row-gap: 2px; }
+.cal-cell {
+  position: relative; height: 30px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11.5px; color: var(--ink);
+}
+.cal-cell.blank { pointer-events: none; }
+.cal-cell.has { background: rgba(232, 169, 160, .16); }
+.cal-cell.on {
+  background: var(--pink); color: #5B4636; font-weight: 700;
+  box-shadow: 0 2px 8px rgba(242, 147, 140, .35);
+}
+.cal-dot {
+  position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
+  width: 4px; height: 4px; border-radius: 50%; background: #E8A9A0;
+}
+.cal-cell.on .cal-dot { background: #5B4636; }
+.cal-sum { margin-top: 8px; font-size: 10.5px; color: var(--ink-2); }
+.scanbtn {
+  width: 100%; margin: 0 0 8px; padding: 0; box-sizing: border-box;
+  border: 2px dashed var(--sage-d); background: #EFF5EE; color: #3E5B4A;
+  border-radius: 12px; font-size: 12.5px; line-height: 34px;
+}
+.scanbtn::after { border: none; }
+.recscan .cook-done { margin-top: 8px; }

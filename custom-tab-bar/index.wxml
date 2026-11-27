@@ -1,0 +1,9 @@
+﻿<view class="tabbar">
+  <button wx:for="{{list}}" wx:key="text"
+    class="tab {{selected === index ? 'on' : ''}}"
+    hidden="{{item.ownerOnly && friend}}"
+    data-path="{{item.path}}" data-action="{{item.action || ''}}" bindtap="switchTab">
+    <image class="ti" src="{{selected === index ? item.iconOn : item.icon}}" />
+    <view class="tt">{{item.action ? (friend ? '友' : '我') : item.text}}</view>
+  </button>
+</view>

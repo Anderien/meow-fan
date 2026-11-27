@@ -1,0 +1,101 @@
+﻿<view class="page">
+  <view class="bar">
+    <view class="bar-title">
+      <text>菜单</text>
+      <text class="bp" wx:if="{{!friend}}">今天能做 {{readyCount}} 道</text>
+      <text class="bp" wx:else>点一道，等他们接单</text>
+    </view>
+    <view class="count">{{dishes.length}} 道</view>
+  </view>
+
+  <view class="menu-body">
+    <!-- 左侧分类栏 -->
+    <scroll-view class="rail" scroll-y>
+      <view wx:for="{{cats}}" wx:key="name"
+        class="rail-btn {{activeCat === item.name ? 'on' : ''}}"
+        data-cat="{{item.name}}" bindtap="switchCat">
+        {{item.name}} <text class="n">{{item.n}}</text>
+      </view>
+      <view wx:if="{{!friend}}" class="rail-btn add" bindtap="addCat">＋ 新分类</view>
+    </scroll-view>
+
+    <!-- 菜品列表 -->
+    <scroll-view class="scroll dish-scroll" scroll-y>
+      <view class="dtip-head">点菜名或图片 → 进详情页，看食材和做菜教程 ↗</view>
+      <block wx:for="{{dishes}}" wx:key="id" wx:if="{{activeCat === '全部' || item.cat === activeCat}}">
+        <view class="dish {{item.ready ? 'ready' : 'miss'}}">
+          <view class="thumb" data-id="{{item.id}}" bindtap="openDetail">
+            <image wx:if="{{item.photo}}" class="thumb-img" src="{{item.photo}}" mode="aspectFill" />
+            <text wx:else class="ico-emoji">{{item.emoji}}</text>
+            <view wx:if="{{!friend}}" class="thumb-cam" data-name="{{item.name}}" catchtap="pickDishPhoto">📷</view>
+          </view>
+          <view class="info" data-id="{{item.id}}" bindtap="openDetail">
+            <text class="nm">{{item.name}}<text wx:if="{{item.hasLink}}" class="linkflag">🔗 有教程</text></text>
+            <text class="badge {{item.ready ? '' : 'miss'}}">{{item.missText}}</text>
+            <text class="em">{{item.em}}</text>
+          </view>
+          <button wx:if="{{!friend && item.ready}}" class="cook" data-id="{{item.id}}" bindtap="startCook">做这道</button>
+          <button wx:if="{{!friend && !item.ready}}" class="cook" disabled>缺料</button>
+          <button wx:if="{{friend}}" class="cook orderbtn" data-id="{{item.id}}" bindtap="orderDish">点这道</button>
+        </view>
+      </block>
+      <view class="empty" wx:if="{{shownCount === 0}}">这个分类还没有菜</view>
+      <view class="scroll-pad"></view>
+    </scroll-view>
+  </view>
+
+  <button wx:if="{{!friend}}" class="adddish" bindtap="openAdd">＋</button>
+
+  <!-- 背景遮罩 + 弹层 -->
+  <view class="backdrop {{sheetOpen ? 'on' : ''}}" bindtap="closeSheet"></view>
+  <view class="sheet {{sheetOpen ? 'open' : ''}}">
+    <view class="grab"></view>
+
+    <!-- 加一道菜 -->
+    <view class="sheet-body" wx:if="{{sheetView === 'add'}}">
+      <view class="sheet-title">加一道菜</view>
+      <view class="sheet-desc">写清楚要什么，缺料会自动标出来</view>
+      <input class="cook-note" placeholder="菜名，比如 可乐鸡翅" value="{{aName}}" bindinput="onAName" />
+      <view class="emoji-row">
+        <view wx:for="{{emojis}}" wx:key="*this"
+          class="emoji-row-btn {{aIcon === item ? 'on' : ''}}"
+          data-e="{{item}}" bindtap="pickIcon">{{item}}</view>
+      </view>
+      <view class="cat">分类 <view class="cat-line"></view></view>
+      <view class="seg">
+        <view wx:for="{{cats}}" wx:key="name" wx:if="{{item.name !== '全部'}}"
+          class="seg-btn {{aCat === item.name ? 'on' : ''}}"
+          data-c="{{item.name}}" bindtap="pickACat">{{item.name}}</view>
+      </view>
+      <view class="cat">要什么食材 <view class="cat-line"></view></view>
+      <input class="cook-note" placeholder="牛腩，土豆，生抽" value="{{aIng}}" bindinput="onAIng" />
+      <view class="cat">做菜教程（选填） <view class="cat-line"></view></view>
+      <input class="cook-note" placeholder="粘贴下厨房 / B站 的教程链接" value="{{aTip}}" bindinput="onATip" />
+      <view class="cat">菜品照片（选填） <view class="cat-line"></view></view>
+      <view class="cook-photo {{aPhoto ? 'has-img' : ''}}" bindtap="pickAPhoto">
+        <image wx:if="{{aPhoto}}" src="{{aPhoto}}" mode="aspectFill" />
+        <text wx:else>📷 拍一张 / 从相册选（不选就用表情）</text>
+      </view>
+      <button class="cook-done" bindtap="addDone">存进菜单</button>
+    </view>
+
+    <!-- 打卡：做这道 -->
+    <view class="sheet-body" wx:if="{{sheetView === 'cook'}}">
+      <view class="sheet-title">{{cDish.name}}</view>
+      <view class="sheet-desc">{{cDate}}</view>
+      <view class="cook-photo {{cPhoto ? 'has-img' : ''}}" bindtap="pickCPhoto">
+        <image wx:if="{{cPhoto}}" src="{{cPhoto}}" mode="aspectFill" />
+        <text wx:else>📷 点这里选出锅照（可留空用表情）</text>
+      </view>
+      <input class="cook-note" placeholder="说一句…（可以留空）" value="{{cNote}}" bindinput="pickCNote" />
+      <view class="seg">
+        <view wx:for="{{['我做的','她做的','一起做的']}}" wx:key="*this"
+          class="seg-btn {{cWho === item ? 'on' : ''}}"
+          data-w="{{item}}" bindtap="pickCWho">{{item}}</view>
+      </view>
+      <button class="cook-done" bindtap="cookDone">记进回忆</button>
+    </view>
+  </view>
+
+  <toast id="toast" />
+</view>

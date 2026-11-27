@@ -1,0 +1,22 @@
+.page { height: 100vh; display: flex; flex-direction: column; }
+
+.order {
+  background: #FFF6E6; border: 2px solid var(--stroke); border-radius: 36rpx;
+  padding: 26rpx 30rpx; margin-bottom: 28rpx;
+  box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
+}
+.order .who { font-size: 22rpx; color: #A08A6C; letter-spacing: 1px; display: flex; align-items: center; gap: 12rpx; }
+.order .who::before { content: ""; width: 12rpx; height: 12rpx; border-radius: 50%; background: var(--pink); }
+.order .odish { font-size: 32rpx; margin: 10rpx 0 18rpx; font-weight: 600; letter-spacing: 1px; }
+.acts { display: flex; gap: 16rpx; }
+.act {
+  flex: 1; margin: 0; padding: 14rpx; border-radius: 22rpx;
+  border: 2px solid var(--stroke); background: var(--card); color: #7A6650;
+  font-size: 24rpx; letter-spacing: 1px; line-height: 1.4;
+  box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
+}
+.act::after { border: none; }
+.act.pri { background: var(--sage); border-color: var(--sage-d); color: #3E5B4A; }
+
+.fnote { font-size: 23rpx; color: #A08A6C; line-height: 1.7; margin-bottom: 20rpx; }
+.pad { height: 40rpx; }

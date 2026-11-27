@@ -1,0 +1,145 @@
+﻿<view class="page">
+  <view class="bar">
+    <button class="back" bindtap="goBack">←</button>
+    <view class="bar-title">
+      <text>冰箱</text>
+      <text class="bp">家里还有 {{total}} 样</text>
+    </view>
+    <view class="count">{{total}}</view>
+  </view>
+
+  <scroll-view class="scroll" scroll-y>
+    <!-- 今晚吃什么：一荤一素一汤 -->
+    <view class="meal" wx:if="{{todayPick}}">
+      <view class="meal-head">
+        <text class="meal-title">今天吃</text>
+        <text class="meal-sub">一荤一素一汤 · 点菜名看做法</text>
+      </view>
+      <view class="meal-row" wx:for="{{todayPick.dishes}}" wx:key="cat"
+        data-id="{{item.id}}" bindtap="openDish">
+        <text class="meal-cat">{{item.cat}}</text>
+        <text class="meal-nm">{{item.emoji}} {{item.name}}</text>
+        <text class="meal-miss" wx:if="{{item.empty}}">去菜单加</text>
+        <text class="meal-miss" wx:elif="{{item.miss.length}}">差 {{item.miss[0]}}</text>
+        <text class="meal-ok" wx:else>齐了</text>
+      </view>
+      <view class="meal-shop" wx:if="{{shopText}}">顺手买：{{shopText}}</view>
+      <button class="meal-btn ghost" bindtap="draw">换一桌</button>
+    </view>
+    <view class="meal" wx:else>
+      <view class="meal-title">今晚吃什么？</view>
+      <view class="meal-desc">用冰箱里的 {{total}} 样，配一桌：一荤一素一汤</view>
+      <button class="meal-btn" bindtap="draw">🎲 抽一桌</button>
+    </view>
+
+    <view class="scan" wx:if="{{!friend}}" bindtap="openReceipt">
+      <text class="scan-ico">📷</text>
+      <view><text class="scan-b">拍一张小票</text><text class="scan-em">自动认出买了什么，你再确认一遍</text></view>
+    </view>
+    <button class="addbtn" wx:if="{{!friend}}" bindtap="openIng">＋ 手动添加</button>
+
+    <!-- 冰箱内页：打开的冰箱，内胆三层 + 门搁架 -->
+    <view class="fridge">
+      <view class="fr-top">🥖 🍞 🌿</view>
+      <view class="fr-body">
+        <view class="fr-inner">
+          <view class="fr-col">
+            <view class="fr-shelf" wx:for="{{shelves}}" wx:for-item="sh" wx:key="cat">
+              <text class="fr-cat">{{sh.cat}}</text>
+              <view class="fr-items" wx:if="{{sh.items.length}}">
+                <view class="fr-it {{it.low ? 'islow' : ''}}" wx:for="{{sh.items}}" wx:for-item="it" wx:key="name">
+                  <text class="fr-emoji">{{it.emoji}}</text>
+                  <text class="fr-nm">{{it.name}}</text>
+                  <text class="fr-qty">{{it.low ? '快没了' : it.qty}}</text>
+                </view>
+              </view>
+              <text class="fr-empty" wx:else>这一层空着</text>
+              <view class="fr-line"></view>
+            </view>
+          </view>
+          <view class="fr-door">
+            <text class="fr-cat d">调料</text>
+            <view class="fr-drack" wx:for="{{doorRacks}}" wx:for-item="rack" wx:for-index="ri" wx:key="ri">
+              <view class="fr-it {{it.low ? 'islow' : ''}}" wx:for="{{rack}}" wx:for-item="it" wx:key="name">
+                <text class="fr-emoji">{{it.emoji}}</text>
+                <text class="fr-nm">{{it.name}}</text>
+                <text class="fr-qty">{{it.low ? '快没了' : it.qty}}</text>
+              </view>
+              <view class="fr-dline"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="pad"></view>
+  </scroll-view>
+
+  <!-- 背景遮罩 + 弹层 -->
+  <view class="backdrop {{sheetOpen ? 'on' : ''}}" bindtap="closeSheet"></view>
+  <view class="sheet {{sheetOpen ? 'open' : ''}}">
+    <view class="grab"></view>
+
+    <!-- 手动添一样 -->
+    <view class="sheet-body" wx:if="{{sheetView === 'ing'}}">
+      <view class="sheet-title">手动添一样</view>
+      <view class="sheet-desc">写清楚名字和数量，放进冰箱清单</view>
+      <input class="cook-note" placeholder="食材名，比如 牛腩" value="{{iName}}" bindinput="onIName" />
+      <input class="cook-note gap" placeholder="数量，比如 2 份 / 300g" value="{{iQty}}" bindinput="onIQty" />
+      <view class="cat">放到哪一类 <view class="cat-line"></view></view>
+      <view class="seg">
+        <view wx:for="{{ingCats}}" wx:key="*this"
+          class="seg-btn {{(iCat === item || (item === '__custom' && customOpen)) ? 'on' : ''}}"
+          data-c="{{item}}" bindtap="pickICat">{{item === '__custom' ? '＋ 自定义' : item}}</view>
+      </view>
+      <view class="joinrow" wx:if="{{customOpen}}">
+        <input class="join-input" placeholder="分类名，比如 零食、冻货" value="{{customName}}" bindinput="onCustomName" />
+        <button class="join-btn" bindtap="confirmCustom">用好</button>
+      </view>
+      <button class="cook-done" bindtap="ingDone">放进冰箱</button>
+    </view>
+
+    <!-- 拍小票 -->
+    <view class="sheet-body" wx:if="{{sheetView === 'receipt'}}">
+      <view class="sheet-title">拍一张小票</view>
+      <view class="sheet-desc">选张小票照片，认出买了什么，你再勾一遍</view>
+      <view class="cook-photo {{recPhoto ? 'has-img' : ''}}" bindtap="pickRecPhoto">
+        <image wx:if="{{recPhoto}}" src="{{recPhoto}}" mode="aspectFill" />
+        <text wx:else>📷 点这里拍照 / 选小票</text>
+      </view>
+      <view class="cat">认出来的 <text class="cat-i">点一下取消或选中</text><view class="cat-line"></view></view>
+      <view class="rec-chips" wx:if="{{recItems.length}}">
+        <view wx:for="{{recItems}}" wx:key="name"
+          class="chip {{item.on ? 'on' : ''}}"
+          data-i="{{index}}" bindtap="toggleRec">{{item.name}} · {{item.qty}}{{item.on ? ' ✓' : ''}}</view>
+      </view>
+      <view class="rec-empty">{{recEmpty}}</view>
+      <view class="joinrow">
+        <input class="join-input" placeholder="没认出来？自己加一样" value="{{recCustom}}" bindinput="onRecCustom" />
+        <button class="join-btn" bindtap="recAdd">加上</button>
+      </view>
+      <button class="cook-done" bindtap="recDone">确认加入冰箱</button>
+    </view>
+
+    <!-- 抽一桌 -->
+    <view class="sheet-body" wx:if="{{sheetView === 'draw'}}">
+      <view class="sheet-title">今晚这一桌</view>
+      <view class="sheet-desc">{{drawing ? '正在配菜…' : '一荤一素一汤 · 点菜名看做法'}}</view>
+      <view class="reel">
+        <view class="reel-row {{item.spinning ? 'spin' : ''}}" wx:for="{{reel}}" wx:key="cat"
+          data-id="{{item.id}}" bindtap="openDish">
+          <text class="reel-cat">{{item.cat}}</text>
+          <text class="reel-nm">{{item.emoji}} {{item.name}}</text>
+          <text class="reel-miss" wx:if="{{item.spinning}}">…</text>
+          <text class="reel-miss" wx:elif="{{item.empty}}">还没着落</text>
+          <text class="reel-miss" wx:elif="{{item.miss.length}}">差 {{item.miss[0]}}</text>
+          <text class="reel-ok" wx:else>齐了</text>
+        </view>
+      </view>
+      <view class="meal-shop" wx:if="{{!drawing && shopText}}">顺手买：{{shopText}}</view>
+      <button class="cook-done" wx:if="{{!drawing}}" bindtap="draw">再抽一桌</button>
+      <button class="meal-btn ghost" wx:if="{{!drawing}}" bindtap="closeSheet">收起</button>
+    </view>
+  </view>
+
+  <toast id="toast" />
+</view>

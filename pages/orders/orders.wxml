@@ -1,0 +1,54 @@
+﻿<view class="page">
+  <view class="bar">
+    <view class="bar-title">
+      <text>点单板</text>
+      <text class="bp" wx:if="{{!friend}}">{{pending.length}} 个人在等</text>
+      <text class="bp" wx:else>你点的，他们看得到</text>
+    </view>
+    <view class="count" wx:if="{{!friend}}">{{pending.length}} 单</view>
+  </view>
+
+  <scroll-view class="scroll" scroll-y>
+    <!-- 主人视角 -->
+    <block wx:if="{{!friend}}">
+      <view class="order" wx:for="{{pending}}" wx:key="id">
+        <view class="who">{{item.who}} · {{item.timeText}}</view>
+        <view class="odish">{{item.dish}}</view>
+        <view class="acts">
+          <button class="act" data-id="{{item.id}}" bindtap="skipOrder">跳过</button>
+          <button class="act pri" data-id="{{item.id}}" bindtap="acceptOrder">接单</button>
+        </view>
+      </view>
+      <view class="empty" wx:if="{{!pending.length}}">暂时没有人点单</view>
+
+      <view class="cat">已接单 <text class="cat-i">{{accepted.length}}</text><view class="cat-line"></view></view>
+      <view class="list-item" wx:for="{{accepted}}" wx:key="dish">
+        <text class="list-ico">{{item.icon}}</text>
+        <text class="list-nm">{{item.dish}}</text>
+        <text class="list-qty">{{item.who}}接的 · {{item.when}}</text>
+      </view>
+
+      <view class="cat">吃过 <text class="cat-i">最近</text><view class="cat-line"></view></view>
+      <view class="list-item" wx:for="{{eaten}}" wx:key="dish">
+        <text class="list-ico">{{item.icon}}</text>
+        <text class="list-nm">{{item.dish}}</text>
+        <text class="list-qty">{{item.date}}</text>
+      </view>
+    </block>
+
+    <!-- 朋友视角 -->
+    <block wx:else>
+      <view class="fnote"><view>你点的单会直接进他们的点单板。</view><view>这里只能点，不能改。</view></view>
+      <view class="cat">我点的 <text class="cat-i">{{friendOrders.length}}</text><view class="cat-line"></view></view>
+      <view class="list-item" wx:for="{{friendOrders}}" wx:key="index">
+        <text class="list-ico">{{item.icon}}</text>
+        <text class="list-nm">{{item.dish}}</text>
+        <text class="list-qty">{{item.timeText}} · {{item.status}}</text>
+      </view>
+      <view class="empty" wx:if="{{!friendOrders.length}}">还没点过，去菜单挑一道吧</view>
+    </block>
+    <view class="pad"></view>
+  </scroll-view>
+
+  <toast id="toast" />
+</view>

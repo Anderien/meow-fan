@@ -1,0 +1,32 @@
+{
+  "pages": [
+    "pages/entry/entry",
+    "pages/kitchen/kitchen",
+    "pages/fridge/fridge",
+    "pages/orders/orders",
+    "pages/menu/menu",
+    "pages/detail/detail",
+    "pages/memory/memory"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#FDF7EA",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#9A8469",
+    "selectedColor": "#5B4636",
+    "list": [
+      { "pagePath": "pages/kitchen/kitchen", "text": "厨房" },
+      { "pagePath": "pages/orders/orders", "text": "点单" },
+      { "pagePath": "pages/menu/menu", "text": "菜单" },
+      { "pagePath": "pages/memory/memory", "text": "回忆" }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "usingComponents": {
+    "toast": "/components/toast/index"
+  }
+}

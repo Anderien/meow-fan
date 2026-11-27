@@ -1,0 +1,34 @@
+﻿<view class="entry">
+  <view class="head">
+    <image class="head-cat" src="{{catSrc}}" mode="aspectFit" />
+    <view class="h1">喵来了饭</view>
+    <view class="sub">{{name}}</view>
+  </view>
+
+  <view class="pick">第一步：创建一个新厨房，还是去已有的厨房？</view>
+
+  <view class="card big" bindtap="chooseCreate">
+    <text class="em">🍳</text>
+    <view class="tx"><text class="t">创建厨房</text><text class="d">我是主人 · 管冰箱、菜单、回忆，还能发邀请码</text></view>
+    <text class="go">→</text>
+  </view>
+
+  <view class="card big" wx:if="{{!showJoin}}" bindtap="expandJoin">
+    <text class="em">🔑</text>
+    <view class="tx"><text class="t">加入厨房</text><text class="d">用邀请码加入 · 只能看菜单、点单</text></view>
+    <text class="go">→</text>
+  </view>
+
+  <view class="card big join-card" wx:if="{{showJoin}}">
+    <text class="em">🔑</text>
+    <view class="tx"><text class="t">加入厨房</text><text class="d">填发起人发给你的邀请码</text></view>
+    <view class="joinrow">
+      <input class="join-input {{joinErr ? 'err' : ''}}" placeholder="MIAO-F-XXXX"
+        value="{{code}}" bindinput="onCode" confirm-type="done" bindconfirm="joinNow" />
+      <button class="join-btn" bindtap="joinNow">加入</button>
+    </view>
+    <view class="join-err" wx:if="{{joinErr}}">{{joinErr}}</view>
+  </view>
+
+  <view class="tip">选好就记住啦 · 之后不再问（换身份可以在厨房页的「我」里切换）</view>
+</view>

@@ -1,0 +1,11 @@
+.toast {
+  position: fixed; left: 50%; bottom: 160rpx; z-index: 99;
+  transform: translate(-50%, 10px);
+  background: var(--card); color: var(--ink); font-weight: 600;
+  font-size: 24rpx; padding: 14rpx 30rpx;
+  border: 2px solid var(--stroke); border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
+  opacity: 0; pointer-events: none; white-space: nowrap;
+  transition: opacity .25s, transform .25s;
+}
+.toast.on { opacity: 1; transform: translate(-50%, 0); }

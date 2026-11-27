@@ -1,0 +1,71 @@
+﻿<view class="page">
+  <view class="bar">
+    <view class="bar-title">
+      <text>回忆</text>
+      <text class="bp">墙上挂着 {{total}} 张</text>
+    </view>
+    <view class="count">{{total}} 张</view>
+  </view>
+
+  <scroll-view class="scroll" scroll-y>
+    <view class="fnote" wx:if="{{!friend}}">点照片可以看大图 · 右下角 ＋ 加一张新回忆（支持从相册选图）</view>
+    <view class="photos">
+      <view class="tl">
+        <view class="tl-line"></view>
+        <view class="tl-item {{index % 2 === 0 ? 'left' : 'right'}}"
+          wx:for="{{memories}}" wx:key="index">
+          <view class="tl-dot"></view>
+          <view class="photo {{index % 2 === 0 ? 'tilt-l' : 'tilt-r'}}"
+            data-i="{{index}}" bindtap="openLb">
+            <view class="pic">
+              <image wx:if="{{item.img}}" src="{{item.img}}" mode="aspectFill" />
+              <text wx:else class="pic-emoji">{{item.icon || '🍲'}}</text>
+            </view>
+            <view class="cap"><text class="cap-b">{{item.name}}</text>{{item.line}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!total}}">墙上还空着，做一顿饭记进来吧</view>
+    <view class="pad"></view>
+  </scroll-view>
+
+  <button wx:if="{{!friend}}" class="addmem" bindtap="openAdd">＋</button>
+
+  <!-- 加一张回忆 -->
+  <view class="backdrop {{sheetOpen ? 'on' : ''}}" bindtap="closeSheet"></view>
+  <view class="sheet {{sheetOpen ? 'open' : ''}}">
+    <view class="grab"></view>
+    <view class="sheet-body">
+      <view class="sheet-title">加一张回忆</view>
+      <view class="sheet-desc">选一张照片，贴在回忆墙上</view>
+      <view class="cook-photo {{mPhoto ? 'has-img' : ''}}" bindtap="pickMPhoto">
+        <image wx:if="{{mPhoto}}" src="{{mPhoto}}" mode="aspectFill" />
+        <text wx:else>📷 点这里选一张照片</text>
+      </view>
+      <input class="cook-note" placeholder="菜名，比如 番茄牛腩" value="{{mName}}" bindinput="onMName" />
+      <view class="seg">
+        <view wx:for="{{['我做的','她做的','一起做的']}}" wx:key="*this"
+          class="seg-btn {{mWho === item ? 'on' : ''}}"
+          data-w="{{item}}" bindtap="pickMWho">{{item}}</view>
+      </view>
+      <input class="cook-note" placeholder="说一句…（可以留空）" value="{{mNote}}" bindinput="onMNote" />
+      <button class="cook-done" bindtap="memDone">贴进回忆墙</button>
+    </view>
+  </view>
+
+  <!-- 大图预览 -->
+  <view class="lightbox" wx:if="{{lbOpen}}" bindtap="closeLb">
+    <view class="lb-card" catchtap="stop">
+      <button class="lb-x" bindtap="closeLb">✕</button>
+      <view class="lb-pic">
+        <image wx:if="{{lbImg}}" src="{{lbImg}}" mode="aspectFill" />
+        <text wx:else class="lb-emoji">{{lbIcon}}</text>
+      </view>
+      <view class="lb-cap">{{lbCap}}</view>
+      <button class="lb-del" wx:if="{{!friend}}" bindtap="delLb">删掉这张回忆</button>
+    </view>
+  </view>
+
+  <toast id="toast" />
+</view>

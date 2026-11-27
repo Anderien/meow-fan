@@ -1,0 +1,1 @@
+﻿<view class="toast {{on ? 'on' : ''}}">{{msg}}</view>

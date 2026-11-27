@@ -1,0 +1,147 @@
+/* 喵来了饭 · 全局样式（色板与卡片基类，值与原型逐字一致） */
+page {
+  --cream: #FDF6EC; --card: #FFFFFF; --ink: #6B5544; --ink-2: #A5907C;
+  --sage: #B9D9C0; --sage-d: #8FBE9B; --wood: #D2A574; --pink: #F4A9A0;
+  --line: #E3CDA6; --line-2: #F0E3CC;
+  --stroke: #DDBE97; --shadow: #F0E4D0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* ---------- 通用页头 ---------- */
+.bar {
+  display: flex; align-items: center; gap: 12px;
+  padding: calc(env(safe-area-inset-top) + 24px) 18px 12px;
+}
+.back {
+  width: 34px; height: 34px; flex: none; line-height: 34px; text-align: center;
+  border: 2px solid var(--stroke); border-radius: 50%;
+  background: var(--card); color: var(--ink); font-size: 15px;
+  box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
+}
+.bar-title { flex: 1; min-width: 0; }
+.bar-title text { display: block; font-size: 20px; letter-spacing: 1px; font-weight: 600; }
+.bar-title .bp { display: block; font-size: 10.5px; color: var(--ink-2); margin-top: 2px; letter-spacing: 1px; }
+.count {
+  flex: none; font-size: 11.5px; color: var(--ink-2);
+  background: #F5EBD9; border: 2px solid var(--line-2);
+  border-radius: 999px; padding: 3px 11px;
+  box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
+}
+.scroll { flex: 1; overflow-y: auto; padding: 4px 18px 28px; box-sizing: border-box; }
+
+/* ---------- 卡片基类 ---------- */
+.card {
+  background: var(--card); border: 2px solid var(--stroke);
+  border-radius: 14px; box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
+}
+
+/* ---------- 分类小标题 ---------- */
+.cat {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink); letter-spacing: 2px; margin: 14px 0 6px; font-weight: 600;
+}
+.cat-i { font-style: normal; font-size: 10px; color: #B3A38A; letter-spacing: 0; font-weight: 400; }
+.cat-line { flex: 1; height: 1px; background: var(--line-2); }
+
+/* ---------- 列表 ---------- */
+.list-item {
+  display: flex; align-items: center; gap: 11px; padding: 11px 2px;
+  border-bottom: 2px dashed var(--line-2); font-size: 13.5px;
+}
+.list-ico { font-size: 18px; width: 24px; text-align: center; }
+.list-nm { flex: 1; }
+.list-qty { font-size: 11.5px; color: var(--ink-2); }
+.low {
+  font-size: 10px; color: #B0745C; background: #FBE7DF;
+  border: 2px solid #E4B4A5; padding: 2px 8px; border-radius: 999px;
+}
+
+/* ---------- 分段选择 seg ---------- */
+.seg { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+.seg-btn {
+  flex: 1; min-width: 60px; padding: 8px; border-radius: 11px;
+  border: 2px solid var(--stroke); background: var(--card);
+  color: var(--ink-2); font-size: 12px; letter-spacing: 1px; text-align: center;
+  box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
+}
+.seg-btn.on { background: var(--sage); border-color: var(--sage-d); color: #3E5B4A; }
+
+/* ---------- 弹层 ---------- */
+.backdrop {
+  position: fixed; left: 0; right: 0; top: 0; bottom: 0;
+  background: rgba(60, 45, 30, 0.25); opacity: 0; pointer-events: none;
+  transition: opacity .3s; z-index: 47;
+}
+.backdrop.on { opacity: 1; pointer-events: auto; }
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  background: var(--cream); border-top: 2px solid var(--stroke);
+  border-radius: 26px 26px 0 0; padding: 10px 22px 18px;
+  /* 底部让出 custom-tab-bar 的高度，别让内容藏到标签栏后面 */
+  padding-bottom: calc(env(safe-area-inset-bottom) + 96px);
+  transform: translateY(106%); transition: transform .34s cubic-bezier(.2, .8, .2, 1);
+  box-shadow: 0 -10px 30px rgba(107, 79, 52, .2);
+  max-height: 78%; display: flex; flex-direction: column; box-sizing: border-box;
+}
+.sheet.open { transform: translateY(0); }
+.grab { flex: none; width: 38px; height: 4px; border-radius: 2px; background: #D9BE98; margin: 0 auto 10px; }
+.sheet-body { flex: 1; min-height: 0; overflow-y: auto; }
+.sheet-title { font-size: 19px; color: var(--ink); letter-spacing: 2px; font-weight: 600; }
+.sheet-desc { font-size: 11.5px; color: #9A8469; margin: 3px 0 8px; }
+.row {
+  display: flex; align-items: center; gap: 9px; padding: 9px 0;
+  border-bottom: 2px dashed var(--line-2); font-size: 13.5px;
+}
+.row-qty { margin-left: auto; font-size: 11.5px; color: #A4937A; }
+
+/* ---------- 表单 ---------- */
+/* input 在微信里有默认内高，不锁高度会被上下裁字 */
+.cook-note {
+  width: 100%; box-sizing: border-box;
+  height: 40px; line-height: 36px;
+  border: 2px solid var(--stroke); border-radius: 12px; background: var(--card);
+  padding: 0 12px; font-size: 13px; color: var(--ink);
+  box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
+}
+.cook-photo {
+  display: flex; align-items: center; justify-content: center;
+  height: 100px; margin: 10px 0 12px; border: 2px dashed var(--stroke);
+  border-radius: 14px; background: #FBF3E4; color: var(--ink-2);
+  font-size: 12px; letter-spacing: 1px; overflow: hidden;
+}
+.cook-photo.has-img { border-style: solid; border-color: var(--sage-d); }
+.cook-photo image { width: 100%; height: 100%; }
+.cook-done {
+  width: 100%; margin-top: 2px; padding: 12px; border-radius: 14px;
+  border: 2px solid var(--sage-d); background: var(--sage);
+  color: #3E5B4A; font-size: 14px; letter-spacing: 2px; text-align: center;
+  box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
+}
+.mini-btn {
+  display: inline-block; border: 2px solid var(--stroke); border-radius: 999px;
+  background: var(--card); color: var(--ink); font-size: 10.5px;
+  padding: 4px 10px; box-shadow: 0 3px 8px rgba(190, 150, 105, .16);
+}
+.emoji-row { display: flex; gap: 6px; margin: 10px 0 0; flex-wrap: wrap; }
+.emoji-row-btn {
+  width: 34px; height: 34px; padding: 0; border-radius: 10px;
+  border: 2px solid var(--stroke); background: var(--card); font-size: 17px;
+  line-height: 30px; text-align: center; box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
+}
+.emoji-row-btn.on { border-color: var(--sage-d); background: #E9F1E9; }
+
+/* ---------- 徽章 ---------- */
+.badge {
+  display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 999px;
+  background: #DFEEE2; color: #4E7A62; border: 2px solid #8FB79B;
+}
+.badge.miss { background: #FBE7DF; color: #B0745C; border-color: #E4B4A5; }
+.linkflag {
+  display: inline-block; font-size: 10px; color: #4E7A62; background: #DFEEE2;
+  border: 2px solid #8FB79B; border-radius: 999px; padding: 1px 7px;
+}
+
+/* ---------- 空态 ---------- */
+.empty { font-size: 12px; color: #B3A38A; text-align: center; padding: 40px 0; letter-spacing: 1px; }
