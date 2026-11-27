@@ -1,6 +1,6 @@
 .page { height: 100vh; display: flex; flex-direction: column; }
 
-.fnote { font-size: 23rpx; color: #A08A6C; line-height: 1.7; margin-bottom: 20rpx; }
+.fnote { font-size: 23rpx; color: var(--ink-2); line-height: 1.7; margin-bottom: 20rpx; }
 .pad { height: 120rpx; }
 
 /* ---------- 时间线：中轴 + 左右交叉 ---------- */
@@ -8,7 +8,7 @@
 .tl-line {
   position: absolute; left: 50%; top: 0; bottom: 0; width: 4rpx; margin-left: -2rpx;
   background: repeating-linear-gradient(180deg, #E0BFA0 0 14rpx, transparent 14rpx 28rpx);
-  border-radius: 2rpx;
+  border-radius: 999rpx;
 }
 .tl-item { position: relative; padding: 0; }
 /* 往上叠：每张压住上一张的下缘，左右交替形成交叉的拼贴感 */
@@ -21,7 +21,7 @@
 }
 .photo {
   width: 48%; box-sizing: border-box;
-  background: var(--card); border: 2px solid var(--stroke); border-radius: 16rpx;
+  background: var(--card); border: 2px solid var(--stroke); border-radius: 32rpx;
   padding: 16rpx 16rpx 22rpx;
   box-shadow: 0 6rpx 16rpx rgba(190, 150, 105, .16);
 }
@@ -30,21 +30,21 @@
 .photo.tilt-l { transform: rotate(-1.5deg); }
 .photo.tilt-r { transform: rotate(1.3deg); }
 .pic {
-  height: 192rpx; border-radius: 6rpx; overflow: hidden;
+  height: 192rpx; border-radius: 24rpx; overflow: hidden;
   display: flex; align-items: center; justify-content: center;
   background: #F7EAD0; border: 2px solid var(--line-2);
 }
 .pic image { width: 100%; height: 100%; }
 .pic-emoji { font-size: 68rpx; }
-.cap { font-size: 22rpx; color: var(--ink-2); margin-top: 16rpx; text-align: center; line-height: 1.5; }
+.cap { font-size: 22rpx; color: var(--ink-2); margin-top: 16rpx; text-align: center; line-height: 1.5; word-break: break-all; }
 .cap-b { display: block; color: var(--ink); font-size: 24rpx; font-weight: 600; }
 
 .addmem {
-  position: fixed; right: 36rpx; bottom: 180rpx; z-index: 8;
+  position: fixed; right: 36rpx; bottom: calc(env(safe-area-inset-bottom) + 140rpx); z-index: 8;
   width: 92rpx; height: 92rpx; margin: 0; padding: 0;
   border-radius: 50%; border: 2px solid var(--sage-d);
-  background: var(--pink); color: #5B4636; font-weight: 700;
-  font-size: 44rpx; line-height: 84rpx; text-align: center;
+  background: var(--pink); color: var(--ink); font-weight: 700;
+  font-size: 44rpx; line-height: 88rpx; text-align: center;
   box-shadow: 0 8rpx 20rpx rgba(242, 147, 140, .35);
 }
 .addmem::after { border: none; }
@@ -57,15 +57,15 @@
 }
 .lb-card {
   position: relative; width: 100%; background: var(--cream);
-  border-radius: 40rpx; padding: 28rpx;
+  border-radius: 52rpx; padding: 28rpx;
   box-shadow: 0 20px 50px rgba(40, 28, 16, .4);
   box-sizing: border-box;
 }
 .lb-x {
   position: absolute; right: -16rpx; top: -20rpx; z-index: 2;
-  width: 56rpx; height: 56rpx; margin: 0; padding: 0; line-height: 52rpx;
+  width: 88rpx; height: 88rpx; margin: 0; padding: 0; line-height: 80rpx;
   border: 2px solid var(--stroke); border-radius: 50%;
-  background: var(--card); color: var(--ink); font-size: 26rpx; text-align: center;
+  background: var(--card); color: var(--ink); font-size: 30rpx; text-align: center;
   box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
 }
 .lb-x::after { border: none; }
@@ -76,10 +76,11 @@
 }
 .lb-pic image { width: 100%; height: 100%; }
 .lb-emoji { font-size: 128rpx; }
-.lb-cap { font-size: 24rpx; color: var(--ink-2); text-align: center; margin-top: 20rpx; line-height: 1.6; }
+.lb-cap { font-size: 24rpx; color: var(--ink-2); text-align: center; margin-top: 20rpx; line-height: 1.6; word-break: break-all; }
 .lb-del {
-  width: 100%; margin-top: 20rpx; padding: 16rpx; border-radius: 22rpx;
-  border: 2px solid #E4B4A5; background: #FBE7DF; color: #B0745C;
+  width: 100%; margin-top: 20rpx; padding: 0 16rpx; border-radius: 24rpx;
+  min-height: 88rpx; display: flex; align-items: center; justify-content: center;
+  border: 2px solid #E4B4A5; background: #FBE7DF; color: #8A4A34;
   font-size: 23rpx; line-height: 1.4; box-sizing: border-box;
 }
 .lb-del::after { border: none; }

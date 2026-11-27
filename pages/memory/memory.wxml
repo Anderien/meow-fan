@@ -15,7 +15,7 @@
         <view class="tl-item {{index % 2 === 0 ? 'left' : 'right'}}"
           wx:for="{{memories}}" wx:key="index">
           <view class="tl-dot"></view>
-          <view class="photo {{index % 2 === 0 ? 'tilt-l' : 'tilt-r'}}"
+          <view class="photo {{index % 2 === 0 ? 'tilt-l' : 'tilt-r'}}" hover-class="press"
             data-i="{{index}}" bindtap="openLb">
             <view class="pic">
               <image wx:if="{{item.img}}" src="{{item.img}}" mode="aspectFill" />
@@ -30,7 +30,7 @@
     <view class="pad"></view>
   </scroll-view>
 
-  <button wx:if="{{!friend}}" class="addmem" bindtap="openAdd">＋</button>
+  <button wx:if="{{!friend}}" class="addmem" hover-class="press" bindtap="openAdd">＋</button>
 
   <!-- 加一张回忆 -->
   <view class="backdrop {{sheetOpen ? 'on' : ''}}" bindtap="closeSheet"></view>
@@ -43,13 +43,13 @@
         <image wx:if="{{mPhoto}}" src="{{mPhoto}}" mode="aspectFill" />
         <text wx:else>📷 点这里选一张照片</text>
       </view>
-      <input class="cook-note" placeholder="菜名，比如 番茄牛腩" value="{{mName}}" bindinput="onMName" />
+      <input class="cook-note" placeholder="菜名，比如 番茄牛腩（12字内）" maxlength="12" value="{{mName}}" bindinput="onMName" />
       <view class="seg">
         <view wx:for="{{['我做的','她做的','一起做的']}}" wx:key="*this"
-          class="seg-btn {{mWho === item ? 'on' : ''}}"
+          class="seg-btn {{mWho === item ? 'on' : ''}}" hover-class="press"
           data-w="{{item}}" bindtap="pickMWho">{{item}}</view>
       </view>
-      <input class="cook-note" placeholder="说一句…（可以留空）" value="{{mNote}}" bindinput="onMNote" />
+      <input class="cook-note" placeholder="说一句…（26字内，可留空）" maxlength="26" value="{{mNote}}" bindinput="onMNote" />
       <button class="cook-done" bindtap="memDone">贴进回忆墙</button>
     </view>
   </view>
@@ -57,13 +57,13 @@
   <!-- 大图预览 -->
   <view class="lightbox" wx:if="{{lbOpen}}" bindtap="closeLb">
     <view class="lb-card" catchtap="stop">
-      <button class="lb-x" bindtap="closeLb">✕</button>
+      <button class="lb-x" hover-class="press" bindtap="closeLb">✕</button>
       <view class="lb-pic">
         <image wx:if="{{lbImg}}" src="{{lbImg}}" mode="aspectFill" />
         <text wx:else class="lb-emoji">{{lbIcon}}</text>
       </view>
       <view class="lb-cap">{{lbCap}}</view>
-      <button class="lb-del" wx:if="{{!friend}}" bindtap="delLb">删掉这张回忆</button>
+      <button class="lb-del" hover-class="press" wx:if="{{!friend}}" bindtap="delLb">删掉这张回忆</button>
     </view>
   </view>
 

@@ -101,10 +101,46 @@ Page({
       catSkin: skin,
       catSrc: '/assets/cats/cat-' + ('0' + skin).slice(-2) + '.png',
       visited: st.visited || [],
-      ledger: st.ledger || []
+      ledger: st.ledger || [],
+      catSay: this.buildCatSay(st)
     });
     this.buildCal();
     this.updateLedgerView();
+  },
+
+  /* 「猫说」：按当前冰箱/点单/记账/回忆随机生成三句，别写死成跟数据对不上的假话 */
+  buildCatSay(st) {
+    const pick = a => a[Math.floor(Math.random() * a.length)];
+    const low = (st.fridge || []).filter(x => x.low);
+    const pending = (st.orders && st.orders.pending) || [];
+    const month = store.today().split('月')[0] + '月';
+    const monthSum = (st.ledger || [])
+      .filter(x => (x.date || '').indexOf(month) === 0)
+      .reduce((s, x) => s + (Number(x.amount) || 0), 0);
+    const say = [];
+
+    if (low.length) {
+      const n = pick(low).name;
+      say.push({ t: pick(['{n}快没了，记得补', '{n}只剩个底了', '冰箱里的{n}该补货了']).replace('{n}', n), tag: '提醒' });
+    } else {
+      say.push({ t: pick(['冰箱里菜都齐着，今天想做点什么', '冰箱挺满的，挑一样先做吧']), tag: '冰箱' });
+    }
+
+    if (pending.length) {
+      const o = pick(pending);
+      say.push({ t: pick(['{w}点了{d}，还等着呢', '{d}是{w}点的，接不接？']).replace('{w}', o.who).replace('{d}', o.dish), tag: o.timeText });
+    } else {
+      say.push({ t: '今天还没人点单，你说了算', tag: '点单' });
+    }
+
+    if (monthSum) {
+      const sum = Math.round(monthSum * 100) / 100;
+      say.push({ t: pick(['这个月买菜花了 {s} 元', '记账本上这个月已经 {s} 元']).replace('{s}', sum), tag: month });
+    } else if ((st.memories || []).length) {
+      const ms = st.memories;
+      say.push({ t: pick(['回忆墙上挂着 {n} 张了', '最近一张是{m}，还记得吗']).replace('{n}', ms.length).replace('{m}', ms[0].name), tag: '回忆' });
+    }
+    return say;
   },
 
   /* ---------- 记账日历（月份只存「11月」，不带年份，周几按当前年算） ---------- */
@@ -180,10 +216,14 @@ Page({
     this.toast('记好了 ' + picked.length + ' 笔');
   },
 
-  /* 覆盖式适配：按更长的边缩放，画布铺满屏幕，超出裁掉（原点在顶部） */
+  /* 覆盖式适配：按更长的边缩放，画布铺满屏幕，超出裁掉（原点在顶部）
+     底部先扣掉自定义 tabBar（6+44+6+2 ≈ 58px）加安全区，猫脚和地毯才不会被导航挡住
+     shortcut: 极短屏（如 SE）宽高比 > 390:800，宽度项仍会裁掉底部约 150px，猫脚可能压到导航上 */
   fit() {
     const info = wx.getWindowInfo();
-    const s = Math.max(info.windowWidth / 390, info.windowHeight / 800);
+    const safeB = info.safeArea ? Math.max(0, info.windowHeight - info.safeArea.bottom) : 0;
+    const usableH = info.windowHeight - 58 - safeB;
+    const s = Math.max(info.windowWidth / 390, usableH / 800);
     let headTop = 40;
     try {
       const cap = wx.getMenuButtonBoundingClientRect();
@@ -268,7 +308,7 @@ Page({
       });
       // 兜底：complete 万一没回调（极端情况），也要复位
       setTimeout(() => this.resetFridge(), 1600);
-    }, 700);
+    }, 500);
   },
   resetFridge() {
     if (!this.data.fridgeAnim && !this.data.fridgeOpen && !this._going) return;

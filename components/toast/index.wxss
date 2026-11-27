@@ -1,5 +1,5 @@
 .toast {
-  position: fixed; left: 50%; bottom: 160rpx; z-index: 99;
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 200rpx); z-index: 99;
   transform: translate(-50%, 10px);
   background: var(--card); color: var(--ink); font-weight: 600;
   font-size: 24rpx; padding: 14rpx 30rpx;

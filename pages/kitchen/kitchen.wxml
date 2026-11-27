@@ -13,6 +13,7 @@
 
     <!-- 顶部：标题放到墙上留空的位置，头像挪进底部导航 -->
     <view class="khead">
+      <!-- 回滚：headTop（胶囊底≈93px）留白过大，恢复原型墙上留空的固定值 -->
       <view class="khead-title" style="margin-top: 70px" bindtap="editName">{{name}} ✎</view>
     </view>
 
@@ -40,12 +41,12 @@
     </view>
 
     <!-- 热点（对齐参考图家具位置） -->
-    <button class="hot {{fridgeAnim ? 'still' : ''}}" style="left: 13px; top: 260px; width: 122px; height: 297px" aria-label="冰箱" bindtap="goFridge"></button>
-    <button class="hot" style="left: 247px; top: 352px; width: 132px; height: 233px" aria-label="灶台" bindtap="goMenu"></button>
-    <button class="hot" wx:if="{{!friend}}" style="left: 22px; top: 136px; width: 92px; height: 88px" aria-label="回忆墙" bindtap="goMemory"></button>
-    <button class="hot" wx:if="{{!friend}}" style="left: 152px; top: 326px; width: 55px; height: 64px" aria-label="记账挂历" bindtap="onLedger"></button>
-    <button class="hot" wx:if="{{!friend}}" style="left: 143px; top: 427px; width: 66px; height: 54px" aria-label="串门电话" bindtap="onPhone"></button>
-    <button class="hot" style="left: {{hotL}}px; top: {{hotT}}px; width: 72px; height: 118px" aria-label="猫" bindtap="onCatTap"></button>
+    <button class="hot {{fridgeAnim ? 'still' : ''}}" hover-class="none" style="left: 13px; top: 260px; width: 122px; height: 297px" aria-label="冰箱" bindtap="goFridge"></button>
+    <button class="hot" hover-class="none" style="left: 247px; top: 352px; width: 132px; height: 233px" aria-label="灶台" bindtap="goMenu"></button>
+    <button class="hot" hover-class="none" wx:if="{{!friend}}" style="left: 22px; top: 136px; width: 92px; height: 88px" aria-label="回忆墙" bindtap="goMemory"></button>
+    <button class="hot" hover-class="none" wx:if="{{!friend}}" style="left: 152px; top: 326px; width: 55px; height: 64px" aria-label="记账挂历" bindtap="onLedger"></button>
+    <button class="hot" hover-class="none" wx:if="{{!friend}}" style="left: 143px; top: 427px; width: 66px; height: 54px" aria-label="串门电话" bindtap="onPhone"></button>
+    <button class="hot" hover-class="none" style="left: {{hotL}}px; top: {{hotT}}px; width: 72px; height: 118px" aria-label="猫" bindtap="onCatTap"></button>
 
     <!-- 猫 -->
     <image class="kitty" src="{{catSrc}}"
@@ -70,18 +71,18 @@
         <view class="code">
           <view class="cl"><b>朋友邀请码</b><small>只能看菜单、点单</small></view>
           <b class="cv">{{codes.friend}}</b>
-          <view class="acts"><button data-k="friend" bindtap="copyCode">复制</button><button data-k="friend" bindtap="regenCode">换一个</button></view>
+          <view class="acts"><button hover-class="press" data-k="friend" bindtap="copyCode">复制</button><button hover-class="press" data-k="friend" bindtap="regenCode">换一个</button></view>
         </view>
         <view class="code">
           <view class="cl"><b>主人邀请码</b><small>能改菜单、冰箱、回忆</small></view>
           <b class="cv">{{codes.owner}}</b>
-          <view class="acts"><button data-k="owner" bindtap="copyCode">复制</button><button data-k="owner" bindtap="regenCode">换一个</button></view>
+          <view class="acts"><button hover-class="press" data-k="owner" bindtap="copyCode">复制</button><button hover-class="press" data-k="owner" bindtap="regenCode">换一个</button></view>
         </view>
       </block>
 
       <view class="joinrow">
         <input class="join-input" placeholder="输入发起人给你的邀请码" bindinput="onJoinInput" />
-        <button class="join-btn" bindtap="join">加入</button>
+        <button class="join-btn" hover-class="press" bindtap="join">加入</button>
       </view>
       <view class="dtip" wx:if="{{joinMsg}}">{{joinMsg}}</view>
 
@@ -91,7 +92,7 @@
           <text>{{item.name}}</text><em>{{item.role === 'friend' ? '朋友' : '主人'}} · {{item.via}}</em>
         </view>
       </view>
-      <button class="reset-demo" bindtap="resetDemo">重新开始演示（清掉加入记录，回到发起人视角）</button>
+      <button class="reset-demo" hover-class="press" bindtap="resetDemo">重新开始演示（清掉加入记录，回到发起人视角）</button>
     </view>
 
     <!-- 喵 -->
@@ -99,15 +100,15 @@
       <view class="sheet-title">喵</view>
       <view class="sheet-desc">点一只换个花色，它就住下不走了</view>
       <view class="skins">
-        <view class="skin {{catSkin === item.i ? 'on' : ''}}" wx:for="{{catSkins}}" wx:key="i"
+        <view class="skin {{catSkin === item.i ? 'on' : ''}}" hover-class="press" wx:for="{{catSkins}}" wx:key="i"
           data-i="{{item.i}}" bindtap="pickCat">
           <image class="skin-img" src="{{item.src}}" mode="aspectFit" />
         </view>
       </view>
       <view class="cat">它说 <view class="cat-line"></view></view>
-      <view class="row"><text>「冰箱里有牛腩，别放坏了。」</text><text class="row-qty">今天</text></view>
-      <view class="row"><text>「她昨天点了葱油拌面哦。」</text><text class="row-qty">昨天</text></view>
-      <view class="row"><text>「你们已经 9 天没开火了。」</text><text class="row-qty">提醒</text></view>
+      <view class="row" wx:for="{{catSay}}" wx:key="t">
+        <text class="say-t">「{{item.t}}」</text><text class="row-qty">{{item.tag}}</text>
+      </view>
     </view>
 
     <!-- 串门电话 -->
@@ -122,7 +123,7 @@
       <view class="cat">去没去过的厨房 <view class="cat-line"></view></view>
       <view class="joinrow">
         <input class="join-input" placeholder="输入邀请码 MIAO-F-XXXX" value="{{phoneCode}}" bindinput="onPhoneCode" />
-        <button class="join-btn" bindtap="visitByCode">去串门</button>
+        <button class="join-btn" hover-class="press" bindtap="visitByCode">去串门</button>
       </view>
       <view class="dtip" wx:if="{{phoneMsg}}">{{phoneMsg}}</view>
       <view class="dtip">现在还是单机演示，先把它记在电话本上；接上云开发后就能真的串门看朋友的菜单。</view>
@@ -158,20 +159,20 @@
       <view class="dtip">点一下某笔可以删掉记错的</view>
 
       <view class="cat">拍小票 <view class="cat-line"></view></view>
-      <button class="scanbtn" bindtap="pickRecScan">📷 拍一张小票，自动认出买的和花的</button>
+      <button class="scanbtn" hover-class="press" bindtap="pickRecScan">📷 拍一张小票，自动认出买的和花的</button>
       <view class="recscan" wx:if="{{recScan.length}}">
         <view class="row" wx:for="{{recScan}}" wx:key="index" data-i="{{index}}" bindtap="toggleRecScan">
           <text>{{item.on ? '☑' : '☐'}} {{item.name}}</text>
           <text class="row-qty">¥{{item.amount}}</text>
         </view>
-        <button class="cook-done" bindtap="recScanDone">记下这 {{recN}} 笔</button>
+        <button class="cook-done" hover-class="press" bindtap="recScanDone">记下这 {{recN}} 笔</button>
       </view>
 
       <view class="cat">记一笔 <view class="cat-line"></view></view>
       <input class="cook-note" placeholder="买了什么，比如 番茄、牛腩" value="{{ledgerName}}" bindinput="onLedgerName" />
       <view class="joinrow">
         <input class="join-input amt" type="digit" placeholder="¥ 金额" value="{{ledgerAmount}}" bindinput="onLedgerAmount" />
-        <button class="join-btn" bindtap="addLedger">记一笔</button>
+        <button class="join-btn" hover-class="press" bindtap="addLedger">记一笔</button>
       </view>
     </view>
   </view>

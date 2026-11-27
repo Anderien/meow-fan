@@ -21,23 +21,24 @@
 .card.big .tx { flex: 1; min-width: 0; }
 .card.big .t { display: block; font-size: 32rpx; font-weight: 600; color: var(--ink); }
 .card.big .d { display: block; font-size: 22rpx; color: var(--ink-2); margin-top: 6rpx; }
-.card.big .go { font-size: 30rpx; color: #B3A38A; }
+.card.big .go { font-size: 30rpx; color: var(--ink-3); }
 
 .friend-card { flex-wrap: wrap; }
-.joinrow { display: flex; gap: 16rpx; margin-top: 24rpx; width: 100%; }
+.joinrow { display: flex; align-items: stretch; gap: 16rpx; margin-top: 24rpx; width: 100%; }
 .join-input {
-  flex: 1; min-width: 0; border: 2px solid var(--stroke); border-radius: 24rpx;
-  background: var(--card); padding: 18rpx 24rpx; font-size: 24rpx; color: var(--ink);
+  flex: 1; min-width: 0; box-sizing: border-box; height: 88rpx;
+  border: 2px solid var(--stroke); border-radius: 24rpx;
+  background: var(--card); padding: 0 24rpx; font-size: 24rpx; color: var(--ink);
   box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
 }
 .join-btn {
   flex: none; margin: 0; padding: 0 32rpx; border-radius: 24rpx;
   border: 2px solid var(--sage-d); background: var(--sage);
-  color: #3E5B4A; font-size: 25rpx; line-height: 64rpx;
+  color: #3E5B4A; font-size: 25rpx; line-height: 80rpx;
   box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
 }
-.join-input.err { border-color: #E4796B; }
-.join-err { width: 100%; margin-top: 14rpx; font-size: 22rpx; color: #D96456; }
+.join-input.err { border-color: #D96456; }
+.join-err { width: 100%; margin-top: 14rpx; font-size: 22rpx; color: #8A4A34; }
 .join-btn::after { border: none; }
 
-.tip { margin-top: auto; padding-top: 60rpx; text-align: center; font-size: 21rpx; color: #B3A38A; line-height: 1.6; }
+.tip { margin-top: auto; padding-top: 60rpx; text-align: center; font-size: 21rpx; color: var(--ink-3); line-height: 1.6; }

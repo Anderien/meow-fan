@@ -1,4 +1,6 @@
 /* 厨房页：390x800 固定画布 + scale 适配（原型同款方案） */
+/* 画布页锁定视口：部分机型上 100vh + 状态栏偏移会多出 ~20px 可滚区，直接禁掉 */
+page { overflow: hidden; height: 100%; }
 .stage {
   height: 100vh; overflow: hidden;
   position: relative;
@@ -20,6 +22,7 @@
 }
 .khead-title {
   pointer-events: auto;
+  min-height: 88rpx; display: flex; align-items: center;
   font-size: 18px; letter-spacing: 2px; color: var(--ink); font-weight: 600;
   text-shadow: 0 1px 0 rgba(255, 253, 246, .8);
   padding: 4px 6px;
@@ -40,7 +43,7 @@
 .fx-pot { left: 248px; top: 292px; width: 70px; height: 46px; }
 .steam {
   position: absolute; bottom: 14px; width: 13px; height: 16px;
-  border-radius: 7px; background: rgba(255, 255, 255, .8);
+  border-radius: 999px; background: rgba(255, 255, 255, .8);
   filter: blur(3px); opacity: 0;
   animation: fx-steam 1.7s ease-out infinite;
 }
@@ -132,7 +135,7 @@
 }
 .hot::after {
   content: ""; position: absolute; left: -2px; top: -2px; right: -2px; bottom: -2px;
-  border-radius: 18px; animation: pulse 2.8s infinite;
+  border-radius: 16px; animation: pulse 2.8s infinite;
 }
 /* 门动画播放期间，冰箱热点的无限 pulse 停掉，别和 3D 动画抢渲染层 */
 .hot.still::after { animation: none; }
@@ -165,7 +168,7 @@
 }
 .finner {
   position: absolute; left: 0; top: 0; right: 0; bottom: 0;
-  background: #E6EFF4; border: 2px solid var(--stroke); border-radius: 18px;
+  background: #E6EFF4; border: 2px solid var(--stroke); border-radius: 16px;
   box-sizing: border-box; opacity: 0; transform: scale(.97);
   overflow: hidden;
 }
@@ -177,32 +180,19 @@
   background: radial-gradient(ellipse at 50% 28%, rgba(255, 251, 235, .55), rgba(255, 251, 235, 0) 72%);
 }
 
-/* 门：预压 3° → 甩开过头 -82° → 回弹落位 -72°（perspective 内联，避免外层再叠 3D 上下文） */
-@keyframes doorOpen {
-  0% { transform: perspective(700px) rotateY(0deg); }
-  14% { transform: perspective(700px) rotateY(3.5deg); }
-  66% { transform: perspective(700px) rotateY(-84deg); }
-  84% { transform: perspective(700px) rotateY(-66deg); }
-  100% { transform: perspective(700px) rotateY(-72deg); }
-}
+/* 冰箱：点击后只让冰箱本体小幅抖一下（别搞开门 3D 大动画，整屏都会跳） */
 .fdoor {
   position: absolute; left: 0; top: 0; width: 122px; height: 298px;
-  transform-origin: left center;
+}
+@keyframes fridgeShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  55% { transform: translateX(2.5px); }
+  80% { transform: translateX(-1px); }
 }
 .fdoor-mask.open .fdoor {
-  animation: doorOpen .78s cubic-bezier(.22, .75, .3, 1) forwards;
+  animation: fridgeShake .45s ease-in-out;
 }
-
-/* 内胆：门开一半时灯光才亮起来，带轻微放大 */
-@keyframes innerIn {
-  from { opacity: 0; transform: scale(.97); }
-  to { opacity: 1; transform: scale(1); }
-}
-.fdoor-mask.open .finner { animation: innerIn .45s .28s ease-out forwards; }
-
-/* 灯光渐亮 */
-@keyframes glowIn { to { opacity: 1; } }
-.fdoor-mask.open .fglow { animation: glowIn .55s .42s ease-out forwards; }
 
 /* ---------- 成员弹层里的部件（作用域限本页尺寸，非 rpx） ---------- */
 /* 全弹层只用两档字色：正文 var(--ink-2)，重点 var(--ink) */
@@ -211,7 +201,7 @@
 .id-name { font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: 1px; }
 .id-badge {
   flex: none; font-size: 11px; line-height: 1.5;
-  color: #8A4F45; background: var(--pink); border-radius: 999px; padding: 3px 12px;
+  color: #6E3A31; background: var(--pink); border-radius: 999px; padding: 3px 12px;
 }
 .code {
   display: flex; justify-content: space-between; align-items: center; gap: 10px;
@@ -224,20 +214,26 @@
 .code .cv { flex: none; font-family: monospace; letter-spacing: 1px; color: var(--ink); font-size: 12px; }
 .code .acts { display: flex; gap: 6px; flex: none; }
 .code .acts button {
-  margin: 0; padding: 2px 3px; border: none; background: none;
-  color: var(--sage-d); font-size: 11.5px; line-height: 1.4;
+  position: relative; margin: 0; padding: 2px 3px; border: none; background: none;
+  color: #476F58; font-size: 11.5px; line-height: 1.4;
+}
+/* 复制 / 换一个只有 20px 高：视觉不动，触控区补到 44px */
+.code .acts button::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%;
+  height: 88rpx; transform: translateY(-50%);
 }
 .code .acts button::after { border: none; }
-.joinrow { display: flex; gap: 8px; margin-top: 10px; }
+.joinrow { display: flex; align-items: stretch; gap: 8px; margin-top: 10px; }
 .join-input {
-  flex: 1; min-width: 0; border: 2px solid var(--stroke); border-radius: 12px;
-  background: var(--card); padding: 9px 12px; font-size: 12px; color: var(--ink);
+  flex: 1; min-width: 0; box-sizing: border-box; height: 88rpx;
+  border: 2px solid var(--stroke); border-radius: 12px;
+  background: var(--card); padding: 0 12px; font-size: 12px; color: var(--ink);
   box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
 }
 .join-btn {
   flex: none; margin: 0; padding: 0 16px; border-radius: 12px;
   border: 2px solid var(--sage-d); background: var(--sage);
-  color: #3E5B4A; font-size: 12.5px; line-height: 32px;
+  color: #3E5B4A; font-size: 12.5px; line-height: 80rpx;
   box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
 }
 .join-btn::after { border: none; }
@@ -246,13 +242,14 @@
 .members { display: flex; flex-direction: column; gap: 6px; }
 .member {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  background: var(--card); border: 2px solid var(--line-2); border-radius: 10px;
+  background: var(--card); border: 2px solid var(--line-2); border-radius: 12px;
   padding: 7px 10px; font-size: 12px; color: var(--ink);
   box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
 }
 .member em { font-style: normal; font-size: 10.5px; color: var(--ink-2); white-space: nowrap; }
 .reset-demo {
   width: 100%; margin-top: 12px; border: none; background: none;
+  min-height: 88rpx; display: flex; align-items: center; justify-content: center;
   color: var(--ink-2); font-size: 11px; text-decoration: underline;
   line-height: 1.8; padding: 5px 0;
 }
@@ -265,19 +262,24 @@
 }
 .cal-head { display: flex; justify-content: space-between; align-items: center; }
 .cal-title { font-size: 13px; color: var(--ink); font-weight: 600; }
-.cal-nav { font-size: 16px; color: var(--ink-2); padding: 0 8px; line-height: 1.2; }
+.cal-nav { position: relative; font-size: 16px; color: var(--ink-2); padding: 0 8px; line-height: 1.2; }
+/* ‹ › 只有 20px 高：视觉不动，触控区补到 44px */
+.cal-nav::before {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 88rpx; height: 88rpx; transform: translate(-50%, -50%);
+}
 .cal-week, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
 .cal-week { margin-top: 8px; font-size: 10px; color: var(--ink-2); text-align: center; }
 .cal-grid { row-gap: 2px; }
 .cal-cell {
-  position: relative; height: 30px; border-radius: 8px;
+  position: relative; height: 88rpx; border-radius: 12px;
   display: flex; align-items: center; justify-content: center;
   font-size: 11.5px; color: var(--ink);
 }
 .cal-cell.blank { pointer-events: none; }
 .cal-cell.has { background: rgba(232, 169, 160, .16); }
 .cal-cell.on {
-  background: var(--pink); color: #5B4636; font-weight: 700;
+  background: var(--pink); color: var(--ink); font-weight: 700;
   box-shadow: 0 2px 8px rgba(242, 147, 140, .35);
 }
 .cal-dot {
@@ -288,8 +290,12 @@
 .cal-sum { margin-top: 8px; font-size: 10.5px; color: var(--ink-2); }
 .scanbtn {
   width: 100%; margin: 0 0 8px; padding: 0; box-sizing: border-box;
+  min-height: 88rpx; display: flex; align-items: center; justify-content: center;
   border: 2px dashed var(--sage-d); background: #EFF5EE; color: #3E5B4A;
-  border-radius: 12px; font-size: 12.5px; line-height: 34px;
+  border-radius: 12px; font-size: 12.5px; line-height: 1.4;
 }
 .scanbtn::after { border: none; }
 .recscan .cook-done { margin-top: 8px; }
+
+/* 猫说的每句话：占满剩余宽度，右侧标签不换行 */
+.say-t { flex: 1; min-width: 0; line-height: 1.6; }

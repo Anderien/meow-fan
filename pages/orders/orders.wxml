@@ -15,8 +15,8 @@
         <view class="who">{{item.who}} · {{item.timeText}}</view>
         <view class="odish">{{item.dish}}</view>
         <view class="acts">
-          <button class="act" data-id="{{item.id}}" bindtap="skipOrder">跳过</button>
-          <button class="act pri" data-id="{{item.id}}" bindtap="acceptOrder">接单</button>
+          <button class="act" hover-class="press" data-id="{{item.id}}" bindtap="skipOrder">跳过</button>
+          <button class="act pri" hover-class="press" data-id="{{item.id}}" bindtap="acceptOrder">接单</button>
         </view>
       </view>
       <view class="empty" wx:if="{{!pending.length}}">暂时没有人点单</view>
@@ -27,6 +27,7 @@
         <text class="list-nm">{{item.dish}}</text>
         <text class="list-qty">{{item.who}}接的 · {{item.when}}</text>
       </view>
+      <view class="empty" wx:if="{{!accepted.length}}">还没接过单</view>
 
       <view class="cat">吃过 <text class="cat-i">最近</text><view class="cat-line"></view></view>
       <view class="list-item" wx:for="{{eaten}}" wx:key="dish">
@@ -34,6 +35,7 @@
         <text class="list-nm">{{item.dish}}</text>
         <text class="list-qty">{{item.date}}</text>
       </view>
+      <view class="empty" wx:if="{{!eaten.length}}">还没开过火记录</view>
     </block>
 
     <!-- 朋友视角 -->

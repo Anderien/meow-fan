@@ -1,6 +1,6 @@
 ﻿<view class="page">
   <view class="bar">
-    <button class="back" bindtap="goBack">←</button>
+    <button class="back" bindtap="goBack" aria-label="返回"><view class="chev"/></button>
     <view class="bar-title">
       <text>冰箱</text>
       <text class="bp">家里还有 {{total}} 样</text>
@@ -15,7 +15,7 @@
         <text class="meal-title">今天吃</text>
         <text class="meal-sub">一荤一素一汤 · 点菜名看做法</text>
       </view>
-      <view class="meal-row" wx:for="{{todayPick.dishes}}" wx:key="cat"
+      <view class="meal-row" hover-class="press" wx:for="{{todayPick.dishes}}" wx:key="cat"
         data-id="{{item.id}}" bindtap="openDish">
         <text class="meal-cat">{{item.cat}}</text>
         <text class="meal-nm">{{item.emoji}} {{item.name}}</text>
@@ -24,19 +24,19 @@
         <text class="meal-ok" wx:else>齐了</text>
       </view>
       <view class="meal-shop" wx:if="{{shopText}}">顺手买：{{shopText}}</view>
-      <button class="meal-btn ghost" bindtap="draw">换一桌</button>
+      <button class="meal-btn ghost" hover-class="press" bindtap="draw">换一桌</button>
     </view>
     <view class="meal" wx:else>
       <view class="meal-title">今晚吃什么？</view>
       <view class="meal-desc">用冰箱里的 {{total}} 样，配一桌：一荤一素一汤</view>
-      <button class="meal-btn" bindtap="draw">🎲 抽一桌</button>
+      <button class="meal-btn" hover-class="press" bindtap="draw">🎲 抽一桌</button>
     </view>
 
-    <view class="scan" wx:if="{{!friend}}" bindtap="openReceipt">
+    <view class="scan" hover-class="press" wx:if="{{!friend}}" bindtap="openReceipt">
       <text class="scan-ico">📷</text>
       <view><text class="scan-b">拍一张小票</text><text class="scan-em">自动认出买了什么，你再确认一遍</text></view>
     </view>
-    <button class="addbtn" wx:if="{{!friend}}" bindtap="openIng">＋ 手动添加</button>
+    <button class="addbtn" hover-class="press" wx:if="{{!friend}}" bindtap="openIng">＋ 手动添加</button>
 
     <!-- 冰箱内页：打开的冰箱，内胆三层 + 门搁架 -->
     <view class="fridge">
@@ -93,9 +93,9 @@
       </view>
       <view class="joinrow" wx:if="{{customOpen}}">
         <input class="join-input" placeholder="分类名，比如 零食、冻货" value="{{customName}}" bindinput="onCustomName" />
-        <button class="join-btn" bindtap="confirmCustom">用好</button>
+        <button class="join-btn" hover-class="press" bindtap="confirmCustom">用好</button>
       </view>
-      <button class="cook-done" bindtap="ingDone">放进冰箱</button>
+      <button class="cook-done" hover-class="press" bindtap="ingDone">放进冰箱</button>
     </view>
 
     <!-- 拍小票 -->
@@ -109,15 +109,15 @@
       <view class="cat">认出来的 <text class="cat-i">点一下取消或选中</text><view class="cat-line"></view></view>
       <view class="rec-chips" wx:if="{{recItems.length}}">
         <view wx:for="{{recItems}}" wx:key="name"
-          class="chip {{item.on ? 'on' : ''}}"
+          class="chip {{item.on ? 'on' : ''}}" hover-class="press"
           data-i="{{index}}" bindtap="toggleRec">{{item.name}} · {{item.qty}}{{item.on ? ' ✓' : ''}}</view>
       </view>
       <view class="rec-empty">{{recEmpty}}</view>
       <view class="joinrow">
         <input class="join-input" placeholder="没认出来？自己加一样" value="{{recCustom}}" bindinput="onRecCustom" />
-        <button class="join-btn" bindtap="recAdd">加上</button>
+        <button class="join-btn" hover-class="press" bindtap="recAdd">加上</button>
       </view>
-      <button class="cook-done" bindtap="recDone">确认加入冰箱</button>
+      <button class="cook-done" hover-class="press" bindtap="recDone">确认加入冰箱</button>
     </view>
 
     <!-- 抽一桌 -->
@@ -136,8 +136,8 @@
         </view>
       </view>
       <view class="meal-shop" wx:if="{{!drawing && shopText}}">顺手买：{{shopText}}</view>
-      <button class="cook-done" wx:if="{{!drawing}}" bindtap="draw">再抽一桌</button>
-      <button class="meal-btn ghost" wx:if="{{!drawing}}" bindtap="closeSheet">收起</button>
+      <button class="cook-done" hover-class="press" wx:if="{{!drawing}}" bindtap="draw">再抽一桌</button>
+      <button class="meal-btn ghost" hover-class="press" wx:if="{{!drawing}}" bindtap="closeSheet">收起</button>
     </view>
   </view>
 

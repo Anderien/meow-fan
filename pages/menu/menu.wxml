@@ -12,11 +12,11 @@
     <!-- 左侧分类栏 -->
     <scroll-view class="rail" scroll-y>
       <view wx:for="{{cats}}" wx:key="name"
-        class="rail-btn {{activeCat === item.name ? 'on' : ''}}"
+        class="rail-btn {{activeCat === item.name ? 'on' : ''}}" hover-class="press"
         data-cat="{{item.name}}" bindtap="switchCat">
         {{item.name}} <text class="n">{{item.n}}</text>
       </view>
-      <view wx:if="{{!friend}}" class="rail-btn add" bindtap="addCat">＋ 新分类</view>
+      <view wx:if="{{!friend}}" class="rail-btn add" hover-class="press" bindtap="addCat">＋ 新分类</view>
     </scroll-view>
 
     <!-- 菜品列表 -->
@@ -24,19 +24,19 @@
       <view class="dtip-head">点菜名或图片 → 进详情页，看食材和做菜教程 ↗</view>
       <block wx:for="{{dishes}}" wx:key="id" wx:if="{{activeCat === '全部' || item.cat === activeCat}}">
         <view class="dish {{item.ready ? 'ready' : 'miss'}}">
-          <view class="thumb" data-id="{{item.id}}" bindtap="openDetail">
+          <view class="thumb" hover-class="press" data-id="{{item.id}}" bindtap="openDetail">
             <image wx:if="{{item.photo}}" class="thumb-img" src="{{item.photo}}" mode="aspectFill" />
             <text wx:else class="ico-emoji">{{item.emoji}}</text>
             <view wx:if="{{!friend}}" class="thumb-cam" data-name="{{item.name}}" catchtap="pickDishPhoto">📷</view>
           </view>
-          <view class="info" data-id="{{item.id}}" bindtap="openDetail">
+          <view class="info" hover-class="press" data-id="{{item.id}}" bindtap="openDetail">
             <text class="nm">{{item.name}}<text wx:if="{{item.hasLink}}" class="linkflag">🔗 有教程</text></text>
             <text class="badge {{item.ready ? '' : 'miss'}}">{{item.missText}}</text>
             <text class="em">{{item.em}}</text>
           </view>
-          <button wx:if="{{!friend && item.ready}}" class="cook" data-id="{{item.id}}" bindtap="startCook">做这道</button>
-          <button wx:if="{{!friend && !item.ready}}" class="cook" disabled>缺料</button>
-          <button wx:if="{{friend}}" class="cook orderbtn" data-id="{{item.id}}" bindtap="orderDish">点这道</button>
+          <button wx:if="{{!friend && item.ready}}" class="cook" hover-class="press" data-id="{{item.id}}" bindtap="startCook">做这道</button>
+          <button wx:if="{{!friend && !item.ready}}" class="cook" hover-class="press" disabled>缺料</button>
+          <button wx:if="{{friend}}" class="cook orderbtn" hover-class="press" data-id="{{item.id}}" bindtap="orderDish">点这道</button>
         </view>
       </block>
       <view class="empty" wx:if="{{shownCount === 0}}">这个分类还没有菜</view>
@@ -44,7 +44,7 @@
     </scroll-view>
   </view>
 
-  <button wx:if="{{!friend}}" class="adddish" bindtap="openAdd">＋</button>
+  <button wx:if="{{!friend}}" class="adddish" hover-class="press" bindtap="openAdd">＋</button>
 
   <!-- 背景遮罩 + 弹层 -->
   <view class="backdrop {{sheetOpen ? 'on' : ''}}" bindtap="closeSheet"></view>
@@ -58,13 +58,13 @@
       <input class="cook-note" placeholder="菜名，比如 可乐鸡翅" value="{{aName}}" bindinput="onAName" />
       <view class="emoji-row">
         <view wx:for="{{emojis}}" wx:key="*this"
-          class="emoji-row-btn {{aIcon === item ? 'on' : ''}}"
+          class="emoji-row-btn {{aIcon === item ? 'on' : ''}}" hover-class="press"
           data-e="{{item}}" bindtap="pickIcon">{{item}}</view>
       </view>
       <view class="cat">分类 <view class="cat-line"></view></view>
       <view class="seg">
         <view wx:for="{{cats}}" wx:key="name" wx:if="{{item.name !== '全部'}}"
-          class="seg-btn {{aCat === item.name ? 'on' : ''}}"
+          class="seg-btn {{aCat === item.name ? 'on' : ''}}" hover-class="press"
           data-c="{{item.name}}" bindtap="pickACat">{{item.name}}</view>
       </view>
       <view class="cat">要什么食材 <view class="cat-line"></view></view>
@@ -90,7 +90,7 @@
       <input class="cook-note" placeholder="说一句…（可以留空）" value="{{cNote}}" bindinput="pickCNote" />
       <view class="seg">
         <view wx:for="{{['我做的','她做的','一起做的']}}" wx:key="*this"
-          class="seg-btn {{cWho === item ? 'on' : ''}}"
+          class="seg-btn {{cWho === item ? 'on' : ''}}" hover-class="press"
           data-w="{{item}}" bindtap="pickCWho">{{item}}</view>
       </view>
       <button class="cook-done" bindtap="cookDone">记进回忆</button>

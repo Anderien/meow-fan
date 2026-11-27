@@ -2,7 +2,7 @@
 
 .scan {
   display: flex; align-items: center; gap: 24rpx;
-  background: #FBF3E4; border: 2px dashed var(--stroke); border-radius: 36rpx;
+  background: #FBF3E4; border: 2px dashed var(--stroke); border-radius: 32rpx;
   padding: 28rpx 32rpx; margin-bottom: 20rpx;
   box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
 }
@@ -11,22 +11,26 @@
 .scan-em { display: block; font-size: 22rpx; color: var(--ink-2); margin-top: 4rpx; }
 
 .addbtn {
-  width: 100%; margin: 0 0 36rpx; padding: 22rpx;
-  background: var(--card); border: 2px solid var(--stroke); border-radius: 28rpx;
-  font-size: 25rpx; color: #7A6650; letter-spacing: 1px; line-height: 1.4;
+  width: 100%; margin: 0 0 36rpx; padding: 0 22rpx;
+  min-height: 88rpx; display: flex; align-items: center; justify-content: center;
+  background: var(--card); border: 2px solid var(--stroke); border-radius: 24rpx;
+  font-size: 25rpx; color: var(--ink-2); letter-spacing: 1px; line-height: 1.4;
   box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
 }
 .addbtn::after { border: none; }
 
 .chip {
   border: 2px solid var(--stroke); background: var(--card); color: var(--ink-2);
-  border-radius: 999px; padding: 10rpx 24rpx; font-size: 23rpx;
+  border-radius: 999px; padding: 0 24rpx; font-size: 23rpx;
+  min-height: 88rpx; display: flex; align-items: center;
 }
 .rec-chips { display: flex; flex-wrap: wrap; gap: 14rpx; margin: 8rpx 0 4rpx; }
 .rec-chips .chip.on { background: var(--sage); border-color: var(--sage-d); color: #3E5B4A; }
 .rec-empty { font-size: 22rpx; color: var(--ink-2); padding: 12rpx 0; letter-spacing: .5px; }
 .gap { margin-top: 20rpx; }
 .pad { height: 40rpx; }
+/* 二级页没有自定义 tabBar，不用吃全局 .scroll 底部 96px 的让位留白 */
+.scroll { padding-bottom: calc(env(safe-area-inset-bottom) + 24px); }
 
 /* ---------- 冰箱内页：打开的冰箱插画 ---------- */
 .fridge { margin: 24rpx 0 10rpx; }
@@ -35,37 +39,37 @@
   font-size: 40rpx; letter-spacing: 6rpx; margin-bottom: -12rpx;
 }
 .fr-body {
-  background: #FFFDF6; border: 3px solid var(--stroke); border-radius: 30rpx;
+  background: #FFFDF6; border: 3px solid var(--stroke); border-radius: 32rpx;
   padding: 18rpx; box-shadow: 0 8rpx 20rpx rgba(190, 150, 105, .22);
 }
 .fr-inner { display: flex; gap: 14rpx; }
 .fr-col {
   flex: 1; min-width: 0; background: #DCE9F2; border: 2px solid #BBD0DE;
-  border-radius: 18rpx; padding: 6rpx 14rpx 0; overflow: hidden;
+  border-radius: 24rpx; padding: 6rpx 14rpx 0; overflow: hidden;
 }
 .fr-shelf { position: relative; padding-top: 28rpx; }
 .fr-cat {
   position: absolute; left: 2rpx; top: 2rpx;
-  font-size: 17rpx; color: #7B93A4; letter-spacing: 2rpx;
+  font-size: 22rpx; color: #4A6B80; letter-spacing: 2rpx;
 }
-.fr-cat.d { color: #B59A78; left: 10rpx; }
+.fr-cat.d { color: var(--ink-3); left: 10rpx; }
 .fr-items { display: flex; flex-wrap: wrap; gap: 8rpx; padding: 4rpx 0 14rpx; }
 .fr-it {
-  width: calc(33.3% - 6rpx); box-sizing: border-box;
-  background: rgba(255, 253, 246, .94); border: 2rpx solid #C9DAE6; border-radius: 10rpx;
+  width: calc(50% - 4rpx); box-sizing: border-box;
+  background: rgba(255, 253, 246, .94); border: 2rpx solid #C9DAE6; border-radius: 24rpx;
   padding: 8rpx 2rpx; text-align: center;
 }
 .fr-it.islow { border-color: #E8A9A0; background: #FBE7DF; }
 .fr-emoji { display: block; font-size: 34rpx; line-height: 1.2; }
-.fr-nm { display: block; font-size: 19rpx; color: var(--ink); margin-top: 2rpx; }
-.fr-qty { display: block; font-size: 15rpx; color: #A4937A; }
-.fr-it.islow .fr-qty { color: #C0665A; font-weight: 600; }
-.fr-empty { display: block; text-align: center; font-size: 19rpx; color: #9AB0BF; padding: 12rpx 0 22rpx; }
-.fr-line { border-bottom: 5rpx solid #BBD0DE; border-radius: 3rpx; }
+.fr-nm { display: block; font-size: 26rpx; color: var(--ink); margin-top: 2rpx; }
+.fr-qty { display: block; font-size: 22rpx; color: var(--ink-3); }
+.fr-it.islow .fr-qty { color: #8A4A34; font-weight: 600; }
+.fr-empty { display: block; text-align: center; font-size: 22rpx; color: #4A6B80; padding: 12rpx 0 22rpx; }
+.fr-line { border-bottom: 5rpx solid #BBD0DE; border-radius: 999rpx; }
 .fr-door {
   position: relative;
   width: 172rpx; flex: none; background: #FBF3E4; border: 2px solid #E0BFA0;
-  border-radius: 16rpx; padding: 32rpx 10rpx 6rpx;
+  border-radius: 24rpx; padding: 32rpx 10rpx 6rpx;
   display: flex; flex-direction: column; overflow: hidden;
 }
 .fr-drack { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8rpx; padding: 8rpx 0; }
@@ -74,27 +78,28 @@
   padding: 6rpx 8rpx; text-align: left;
 }
 .fr-drack .fr-emoji { font-size: 26rpx; flex: none; }
-.fr-drack .fr-nm { font-size: 18rpx; margin: 0; flex: 1; min-width: 0; }
-.fr-drack .fr-qty { font-size: 15rpx; margin: 0; flex: none; }
+.fr-drack .fr-nm { font-size: 22rpx; margin: 0; flex: 1; min-width: 0; }
+.fr-drack .fr-qty { font-size: 20rpx; margin: 0; flex: none; }
 .fr-dline { border-top: 4rpx dashed #E0BFA0; }
 
-.joinrow { display: flex; gap: 16rpx; margin-top: 16rpx; }
+.joinrow { display: flex; align-items: stretch; gap: 16rpx; margin-top: 16rpx; }
 .join-input {
-  flex: 1; min-width: 0; border: 2px solid var(--stroke); border-radius: 24rpx;
-  background: var(--card); padding: 18rpx 24rpx; font-size: 24rpx; color: var(--ink);
+  flex: 1; min-width: 0; box-sizing: border-box; height: 88rpx;
+  border: 2px solid var(--stroke); border-radius: 24rpx;
+  background: var(--card); padding: 0 24rpx; font-size: 24rpx; color: var(--ink);
   box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
 }
 .join-btn {
   flex: none; margin: 0; padding: 0 32rpx; border-radius: 24rpx;
   border: 2px solid var(--sage-d); background: var(--sage);
-  color: #3E5B4A; font-size: 25rpx; line-height: 64rpx;
+  color: #3E5B4A; font-size: 25rpx; line-height: 80rpx;
   box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
 }
 .join-btn::after { border: none; }
 
 /* ---------- 今晚吃什么：一荤一素一汤 ---------- */
 .meal {
-  background: #FDF1E7; border: 2px solid #F0C9B8; border-radius: 36rpx;
+  background: #FDF1E7; border: 2px solid #F0C9B8; border-radius: 32rpx;
   padding: 26rpx 28rpx; margin-bottom: 20rpx;
   box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
 }
@@ -104,7 +109,8 @@
 .meal-desc { font-size: 22rpx; color: var(--ink-2); margin: 6rpx 0 18rpx; }
 .meal-btn {
   width: 100%; margin: 0; padding: 18rpx; border-radius: 24rpx;
-  border: 2px solid #E8A49A; background: #F6C9BE; color: #8A4F45;
+  min-height: 88rpx; display: flex; align-items: center; justify-content: center;
+  border: 2px solid #E8A49A; background: #F6C9BE; color: #6E3A31;
   font-size: 26rpx; line-height: 1.4; letter-spacing: 1px;
   box-shadow: 0 4px 12px rgba(190, 150, 105, .18);
 }
@@ -115,21 +121,23 @@
 }
 .meal-row {
   display: flex; align-items: center; gap: 14rpx;
-  padding: 12rpx 0; border-bottom: 2px dashed #F0DCCB; font-size: 25rpx;
+  min-height: 88rpx; padding: 8rpx 0;
+  border-bottom: 2px dashed var(--line-2); font-size: 25rpx;
 }
-.meal-cat { flex: none; width: 64rpx; font-size: 21rpx; color: #B58B72; }
+.meal-cat { flex: none; width: 64rpx; font-size: 21rpx; color: var(--ink-3); }
 .meal-nm { flex: 1; min-width: 0; }
-.meal-ok { font-size: 21rpx; color: #5E8A6B; }
-.meal-miss { font-size: 21rpx; color: #C08A5A; }
-.meal-shop { font-size: 22rpx; color: #C08A5A; margin: 12rpx 0 4rpx; }
+.meal-ok { font-size: 21rpx; color: #476F58; }
+.meal-miss { font-size: 21rpx; color: #8A5A2B; }
+.meal-shop { font-size: 22rpx; color: #8A5A2B; margin: 12rpx 0 4rpx; }
 
 .reel { margin: 6rpx 0 10rpx; }
 .reel-row {
   display: flex; align-items: center; gap: 14rpx;
-  padding: 14rpx 0; border-bottom: 2px dashed var(--line-2); font-size: 27rpx;
+  min-height: 88rpx; padding: 8rpx 0;
+  border-bottom: 2px dashed var(--line-2); font-size: 27rpx;
 }
 .reel-row.spin .reel-nm { opacity: .5; }
-.reel-cat { flex: none; width: 64rpx; font-size: 21rpx; color: #B58B72; }
+.reel-cat { flex: none; width: 64rpx; font-size: 21rpx; color: var(--ink-3); }
 .reel-nm { flex: 1; min-width: 0; }
-.reel-ok { font-size: 21rpx; color: #5E8A6B; }
-.reel-miss { font-size: 21rpx; color: #C08A5A; }
+.reel-ok { font-size: 21rpx; color: #476F58; }
+.reel-miss { font-size: 21rpx; color: #8A5A2B; }
