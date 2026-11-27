@@ -14,7 +14,7 @@
     <!-- 顶部：标题放到墙上留空的位置，头像挪进底部导航 -->
     <view class="khead">
       <!-- 回滚：headTop（胶囊底≈93px）留白过大，恢复原型墙上留空的固定值 -->
-      <view class="khead-title" style="margin-top: 70px" bindtap="editName">{{name}} ✎</view>
+      <view class="khead-title" style="margin-top: 50px" bindtap="editName">{{name}} ✎</view>
     </view>
 
     <!-- 家具小动效：20s 一轮，轮流登场（锅冒烟→电话→相框→挂历→全静） -->
